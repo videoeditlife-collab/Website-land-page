@@ -739,7 +739,8 @@ section{ position: relative; padding: clamp(5rem, 11vh, 9rem) 0; }
 @media (max-width: 1020px){
   .work-grid{ grid-template-columns: 1fr; max-width: 640px; }
 }
-.work-grid--single{ grid-template-columns: 1fr; max-width: 960px; }
+.work-grid--two{ grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 1020px){ .work-grid--two{ grid-template-columns: 1fr; max-width: 640px; } }
 
 /* ============================================================================
    13. STATS ROW
@@ -1305,9 +1306,9 @@ img.about-photo{ width: 100%; height: auto; padding: 0; }
   <section id="work">
     <div class="wrap">
       <div class="label" data-reveal>Work</div>
-      <h2 class="section-title reveal-lines">A recent edit.</h2>
+      <h2 class="section-title reveal-lines">Recent edits.</h2>
 
-      <div class="work-grid work-grid--single">
+      <div class="work-grid work-grid--two">
         <article class="work-card" data-reveal>
           <div class="embed" data-embed="https://www.youtube-nocookie.com/embed/W_z5QJ-f7ZY?rel=0&amp;modestbranding=1&amp;playsinline=1" data-embed-title="Meaty Loafy">
             <div class="embed-note">
@@ -1317,6 +1318,18 @@ img.about-photo{ width: 100%; height: auto; padding: 0; }
           <div class="work-body">
             <h3>Meaty Loafy</h3>
             <p class="work-what">Sample edit · 7.5 minute long form video.</p>
+          </div>
+        </article>
+
+        <article class="work-card" data-reveal>
+          <div class="embed" data-embed="https://www.youtube-nocookie.com/embed/9JXHfl-8irM?rel=0&amp;modestbranding=1&amp;playsinline=1" data-embed-title="Long form edit">
+            <div class="embed-note">
+              <code>Loading video</code>
+            </div>
+          </div>
+          <div class="work-body">
+            <h3>Long form edit</h3>
+            <p class="work-what">Sample edit.</p>
           </div>
         </article>
       </div>
