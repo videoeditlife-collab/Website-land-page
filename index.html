@@ -739,6 +739,7 @@ section{ position: relative; padding: clamp(5rem, 11vh, 9rem) 0; }
 @media (max-width: 1020px){
   .work-grid{ grid-template-columns: 1fr; max-width: 640px; }
 }
+.work-grid--single{ grid-template-columns: 1fr; max-width: 960px; }
 
 /* ============================================================================
    13. STATS ROW
@@ -849,6 +850,8 @@ section{ position: relative; padding: clamp(5rem, 11vh, 9rem) 0; }
   font-size: 0.9rem;
   letter-spacing: 0.04em;
 }
+.about-grid > *{ min-width: 0; }
+img.about-photo{ width: 100%; height: auto; padding: 0; }
 .about-text p{ color: var(--muted); margin-bottom: 1.4rem; }
 .pull-line{
   font-family: var(--font-display);
@@ -1301,49 +1304,19 @@ section{ position: relative; padding: clamp(5rem, 11vh, 9rem) 0; }
        ======================================================================== -->
   <section id="work">
     <div class="wrap">
-      <div class="label" data-reveal>Selected work</div>
-      <h2 class="section-title reveal-lines">Work that earned its keep.</h2>
+      <div class="label" data-reveal>Work</div>
+      <h2 class="section-title reveal-lines">A recent edit.</h2>
 
-      <div class="work-grid">
-        <!-- Project 1 -->
-        <article class="work-card" data-tilt data-reveal>
-          <div class="embed" data-embed="" data-embed-title="Travel film">
+      <div class="work-grid work-grid--single">
+        <article class="work-card" data-reveal>
+          <div class="embed" data-embed="https://www.youtube-nocookie.com/embed/W_z5QJ-f7ZY?rel=0&amp;modestbranding=1&amp;playsinline=1" data-embed-title="Meaty Loafy">
             <div class="embed-note">
-              <code>Case study</code>
-              <p>Coming soon. Add the video by pasting an embed link into this card's data-embed attribute.</p>
+              <code>Loading video</code>
             </div>
           </div>
           <div class="work-body">
-            <h3>Travel film</h3>
-            <p class="work-what">Long form travel edit, cut for rhythm and scored to put you in the place.</p>
-          </div>
-        </article>
-
-        <!-- Project 2 -->
-        <article class="work-card" data-tilt data-reveal>
-          <div class="embed" data-embed="" data-embed-title="Fitness long form">
-            <div class="embed-note">
-              <code>Case study</code>
-              <p>Coming soon. Add the video by pasting an embed link into this card's data-embed attribute.</p>
-            </div>
-          </div>
-          <div class="work-body">
-            <h3>Fitness long form</h3>
-            <p class="work-what">A training video edited for momentum, with sound that keeps the energy up.</p>
-          </div>
-        </article>
-
-        <!-- Project 3 -->
-        <article class="work-card" data-tilt data-reveal>
-          <div class="embed" data-embed="" data-embed-title="Dental clinic story">
-            <div class="embed-note">
-              <code>Case study</code>
-              <p>Coming soon. Add the video by pasting an embed link into this card's data-embed attribute.</p>
-            </div>
-          </div>
-          <div class="work-body">
-            <h3>Dental clinic story</h3>
-            <p class="work-what">A patient journey edited to build trust: calm pacing and warm sound.</p>
+            <h3>Meaty Loafy</h3>
+            <p class="work-what">Sample edit · 7.5 minute long form video.</p>
           </div>
         </article>
       </div>
