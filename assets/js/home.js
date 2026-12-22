@@ -7,8 +7,8 @@
      D. Hero intro
      F. Navigation (scrolled state, mobile menu, anchor links)
      H. Scroll reveals (GSAP ScrollTrigger)
-     J. Hero 3D waveform (Three.js)
-   Everything is wrapped in guards so a missing library or a WebGL failure
+     J. Editing timeline
+   Everything is wrapped in guards so a missing library
    never breaks the page or logs errors.
    ============================================================================ */
 (function(){
@@ -18,16 +18,11 @@
    A. SETUP AND FEATURE FLAGS
    -------------------------------------------------------------------------- */
 var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-var finePointer  = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-var isMobile     = window.matchMedia("(max-width: 860px)").matches;
 var hasGSAP      = typeof window.gsap !== "undefined";
 var hasST        = hasGSAP && typeof window.ScrollTrigger !== "undefined";
-var hasThree     = typeof window.THREE !== "undefined";
 
 if (hasST) gsap.registerPlugin(ScrollTrigger);
 
-var ACCENT = 0xE8A33D;
-var CREAM  = 0xF5F2EB;
 
 /* --------------------------------------------------------------------------
    B. VIDEO EMBEDS
@@ -108,8 +103,7 @@ if (contactForm && formStatus){
 if (hasGSAP && !reduceMotion){
   gsap.timeline()
     .fromTo("#hero-title .line-inner", { yPercent: 130 }, { yPercent: 0, duration: 0.9, stagger: 0.1, ease: "power4.out" }, 0)
-    .fromTo("#hero [data-reveal]", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08, ease: "power3.out" }, 0.25)
-    .from(".scroll-hint", { opacity: 0, duration: 0.6 }, 0.6);
+    .fromTo("#hero [data-reveal]", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08, ease: "power3.out" }, 0.25);
 }
 
 /* --------------------------------------------------------------------------
@@ -199,211 +193,32 @@ if (hasST && !reduceMotion){
 }
 
 /* --------------------------------------------------------------------------
-   J. HERO 3D WAVEFORM (THREE.JS)
-   A wide ribbon of particles undulating like a soundwave in slow motion.
-   It ignores the mouse. On scroll the camera pulls back and the ribbon sinks and fades. The render loop pauses
-   when the hero is off screen or the tab is hidden.
+   J. EDITING TIMELINE
+   The playhead sits exactly where the visitor's scrolling puts it: no easing
+   and no movement of its own. On phones each track has its own playhead,
+   because the tracks are spread down the page.
    -------------------------------------------------------------------------- */
-function initHeroScene(){
-  if (!hasThree || reduceMotion) return;
-  var canvas = document.getElementById("hero-canvas");
-  if (!canvas) return;
-
-  var renderer;
-  try{
-    renderer = new THREE.WebGLRenderer({
-      canvas: canvas, alpha: true, antialias: false, powerPreference: "high-performance"
-    });
-  } catch(err){
-    canvas.style.display = "none";  // CSS gradient hero takes over
-    return;
-  }
-
-  var DPR = Math.min(window.devicePixelRatio || 1, 2);
-  renderer.setPixelRatio(DPR);
-  renderer.setClearColor(0x000000, 0);
-
-  var scene = new THREE.Scene();
-  var camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
-  var CAM_BASE = { x: 0, y: 2.3, z: 9 };
-  camera.position.set(CAM_BASE.x, CAM_BASE.y, CAM_BASE.z);
-
-  // --- Particle ribbon -----------------------------------------------------
-  // Roughly 3,500 particles on desktop, about half on mobile.
-  var COLS = isMobile ? 130 : 240;
-  var ROWS = isMobile ? 11 : 15;
-  var COUNT = COLS * ROWS;
-  var WIDTH = 30, DEPTH = 3.4;
-
-  var positions = new Float32Array(COUNT * 3);
-  var colors = new Float32Array(COUNT * 3);
-  var baseX = new Float32Array(COUNT);
-  var baseZ = new Float32Array(COUNT);
-  var env = new Float32Array(COUNT);      // amplitude envelope per particle
-
-  var accent = new THREE.Color(ACCENT);
-  var cream = new THREE.Color(CREAM);
-  var tmp = new THREE.Color();
-
-  var i, c, r, x, z, t;
-  i = 0;
-  for (c = 0; c < COLS; c++){
-    for (r = 0; r < ROWS; r++){
-      x = (c / (COLS - 1) - 0.5) * WIDTH;
-      z = (r / (ROWS - 1) - 0.5) * DEPTH;
-      baseX[i] = x;
-      baseZ[i] = z;
-      // Bell curve: tall in the middle of the ribbon, quiet at the edges,
-      // like a waveform with a loud center
-      env[i] = 0.25 + Math.exp(-Math.pow(x / (WIDTH * 0.28), 2)) * 1.1;
-      positions[i * 3] = x;
-      positions[i * 3 + 1] = 0;
-      positions[i * 3 + 2] = z;
-      // Mostly warm accent with off white sparks mixed in
-      t = Math.random();
-      tmp.copy(accent).lerp(cream, t < 0.75 ? t * 0.35 : 0.9);
-      colors[i * 3] = tmp.r;
-      colors[i * 3 + 1] = tmp.g;
-      colors[i * 3 + 2] = tmp.b;
-      i++;
+var timeline = document.getElementById("timeline");
+if (timeline && !reduceMotion){
+  var tracks = timeline.querySelectorAll(".track");
+  var stacked = window.matchMedia("(max-width: 860px)");
+  var queued = false;
+  var pct = function(n){ return (Math.max(0, Math.min(1, n)) * 100).toFixed(2) + "%"; };
+  var drawPlayhead = function(){
+    queued = false;
+    var vh = window.innerHeight, box = timeline.getBoundingClientRect();
+    if (box.bottom < -vh || box.top > vh * 2) return;
+    if (stacked.matches){
+      tracks.forEach(function(t){ t.style.setProperty("--p", pct((vh * 0.92 - t.getBoundingClientRect().top) / (vh * 0.55))); });
+    } else {
+      tracks.forEach(function(t){ t.style.removeProperty("--p"); });
+      timeline.style.setProperty("--p", pct((vh * 0.75 - box.top) / (box.height + vh * 0.15)));
     }
-  }
-
-  var geo = new THREE.BufferGeometry();
-  geo.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-  geo.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-  var posAttr = geo.getAttribute("position");
-
-  // Soft round sprite so particles glow instead of rendering as squares
-  var spriteCanvas = document.createElement("canvas");
-  spriteCanvas.width = spriteCanvas.height = 64;
-  var ctx = spriteCanvas.getContext("2d");
-  var grad = ctx.createRadialGradient(32, 32, 0, 32, 32, 32);
-  grad.addColorStop(0, "rgba(255,255,255,1)");
-  grad.addColorStop(0.35, "rgba(255,255,255,0.5)");
-  grad.addColorStop(1, "rgba(255,255,255,0)");
-  ctx.fillStyle = grad;
-  ctx.fillRect(0, 0, 64, 64);
-  var sprite = new THREE.CanvasTexture(spriteCanvas);
-
-  var mat = new THREE.PointsMaterial({
-    size: isMobile ? 0.09 : 0.075,
-    map: sprite,
-    vertexColors: true,
-    transparent: true,
-    opacity: 0.9,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending,
-    sizeAttenuation: true
-  });
-
-  var points = new THREE.Points(geo, mat);
-  var group = new THREE.Group();
-  group.add(points);
-  scene.add(group);
-
-  // --- Scroll: pull back, sink, fade (driven by ScrollTrigger) -------------
-  var scrollP = { p: 0 };
-  if (hasST){
-    ScrollTrigger.create({
-      trigger: "#hero",
-      start: "top top",
-      end: "bottom top",
-      scrub: true,
-      onUpdate: function(self){
-        scrollP.p = self.progress;
-        canvas.style.opacity = String(1 - self.progress * 0.9);
-      }
-    });
-  }
-
-  // --- Resize --------------------------------------------------------------
-  function resize(){
-    var w = canvas.clientWidth || window.innerWidth;
-    var h = canvas.clientHeight || window.innerHeight;
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    // Tall phone screens: slide the wave down so it sits under the buttons, not the text
-    if (h > w * 1.3) camera.setViewOffset(w, h, 0, -h * 0.27, w, h);
-    else camera.clearViewOffset();
-    camera.updateProjectionMatrix();
-  }
-  window.addEventListener("resize", resize);
-  resize();
-
-  // --- Render loop with pause when off screen or tab hidden ----------------
-  var running = false;
-  var rafId = null;
-  var heroVisible = true;
-
-  // Slow devices: drop to 1x resolution, then freeze on a still frame rather
-  // than let the wave stutter below 24 fps.
-  var slowSince = 0, lastNow = 0, avgMs = 16, lowRes = false, frozen = false;
-  function watchFrameRate(now){
-    var ms = now - lastNow;
-    lastNow = now;
-    if (ms > 250) { slowSince = now; return; }   // first frame, or back from another tab
-    avgMs += (ms - avgMs) * 0.05;
-    if (avgMs < 1000 / 24){ slowSince = now; return; }
-    if (now - slowSince < 1500) return;
-    if (!lowRes && DPR > 1){ lowRes = true; renderer.setPixelRatio(1); resize(); slowSince = now; avgMs = 16; }
-    else frozen = true;
-  }
-
-  function frame(now){
-    rafId = null;
-    if (!running) return;
-    watchFrameRate(now);
-    var time = now * 0.001;
-    var p = scrollP.p;
-
-    // Animate every particle: layered sine waves
-    var arr = posAttr.array;
-    var n, bx, bz;
-    for (n = 0; n < COUNT; n++){
-      bx = baseX[n];
-      bz = baseZ[n];
-      arr[n * 3 + 1] = env[n] * (
-        Math.sin(bx * 0.5 + time * 1.05) * 0.8 +
-        Math.sin(bx * 1.3 - time * 0.65 + bz * 0.9) * 0.42 +
-        Math.sin(bx * 3.1 + time * 1.9 + bz * 2.0) * 0.14
-      );
-    }
-    posAttr.needsUpdate = true;
-
-    // Gentle idle drift; scroll pulls the camera back
-    // and sinks the ribbon
-    camera.position.x = CAM_BASE.x + Math.sin(time * 0.12) * 0.55;
-    camera.position.y = CAM_BASE.y + Math.sin(time * 0.09) * 0.22 + p * 1.6;
-    camera.position.z = CAM_BASE.z + p * 6.5;
-    group.position.y = -p * 4.2;
-    group.rotation.z = Math.sin(time * 0.05) * 0.02;
-    mat.opacity = 0.9 * (1 - p * 0.85);
-    camera.lookAt(0, group.position.y * 0.5, 0);
-
-    renderer.render(scene, camera);
-    if (!frozen) rafId = requestAnimationFrame(frame);
-  }
-
-  function updateRunning(){
-    var shouldRun = heroVisible && !document.hidden;
-    if (shouldRun && !running){
-      running = true;
-      rafId = requestAnimationFrame(frame);
-    } else if (!shouldRun){
-      running = false;
-      if (rafId){ cancelAnimationFrame(rafId); rafId = null; }
-    }
-  }
-
-  new IntersectionObserver(function(entries){
-    heroVisible = entries[0].isIntersecting;
-    updateRunning();
-  }, { threshold: 0 }).observe(canvas);
-
-  document.addEventListener("visibilitychange", updateRunning);
-  updateRunning();
+  };
+  var queueDraw = function(){ if (!queued){ queued = true; requestAnimationFrame(drawPlayhead); } };
+  window.addEventListener("scroll", queueDraw, { passive: true });
+  window.addEventListener("resize", queueDraw, { passive: true });
+  drawPlayhead();
 }
-initHeroScene();
 
 })();

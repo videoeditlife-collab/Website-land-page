@@ -98,20 +98,9 @@ h1, h2, h3, .display{
 section{ position: relative; padding: clamp(5rem, 11svh, 9rem) 0; }
 .divider{ border: none; border-top: 1px solid var(--line); }
 
-/* Small overline label above each section heading */
-.label{
-  display: block;
-  font-size: 0.8rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 1.5rem;
-}
-
 .section-title{
   font-size: clamp(2rem, 4.6vw, 3.6rem);
-  max-width: 18ch;
+  max-width: 26ch;
   margin-bottom: 1.2rem;
 }
 .section-intro{
@@ -165,17 +154,6 @@ section{ position: relative; padding: clamp(5rem, 11svh, 9rem) 0; }
 .line-inner{ display: block; will-change: transform; }
 
 /* ============================================================================
-   3. VIGNETTE OVERLAY
-   ============================================================================ */
-.vignette{
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 200;
-  background: radial-gradient(ellipse 90% 80% at 50% 45%, transparent 55%, rgba(var(--shadow), 0.5) 100%);
-}
-
-/* ============================================================================
    6. NAVIGATION
    ============================================================================ */
 .nav{
@@ -189,7 +167,7 @@ section{ position: relative; padding: clamp(5rem, 11svh, 9rem) 0; }
   border-bottom: 1px solid transparent;
 }
 .nav.scrolled{
-  background: rgba(11, 10, 8, 0.72);
+  background: rgba(11, 10, 8, 0.9);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom-color: var(--line);
@@ -299,82 +277,34 @@ section{ position: relative; padding: clamp(5rem, 11svh, 9rem) 0; }
 /* ============================================================================
    7. HERO
    ============================================================================ */
-.hero{
-  min-height: 100svh;
-  display: flex;
-  align-items: center;
-  padding: calc(var(--nav-h) + 2rem) 0 4rem;
-  overflow: hidden;
-  /* Warm gradient glow sits behind the WebGL canvas. If WebGL fails or
-     reduced motion is on, this is the fallback hero background. */
-  background:
-    radial-gradient(ellipse 70% 45% at 50% 72%, rgba(232, 163, 61, 0.13) 0%, rgba(232, 163, 61, 0.107) 13%, rgba(232, 163, 61, 0.079) 25%, rgba(232, 163, 61, 0.052) 36%, rgba(232, 163, 61, 0.027) 47%, rgba(232, 163, 61, 0.01) 57%, rgba(232, 163, 61, 0.003) 64%, rgba(232, 163, 61, 0) 70%),
-    radial-gradient(ellipse 55% 40% at 50% 55%, rgba(245, 242, 235, 0.05) 0%, rgba(245, 242, 235, 0.041) 13%, rgba(245, 242, 235, 0.03) 25%, rgba(245, 242, 235, 0.02) 36%, rgba(245, 242, 235, 0.011) 47%, rgba(245, 242, 235, 0.004) 57%, rgba(245, 242, 235, 0.001) 64%, rgba(245, 242, 235, 0) 70%);
-}
-.hero-canvas{
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-}
-.hero-content{
-  position: relative;
-  z-index: 2;
-}
+.hero{ padding: calc(var(--nav-h) + clamp(1.5rem, 4svh, 3rem)) 0 clamp(4rem, 9svh, 7rem); }
 .hero-title{
-  font-size: clamp(2rem, 9vw, 9.8rem);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  margin-bottom: 2rem;
-  max-width: 12ch;
+  font-size: min(8.2vw, 14.5svh, 7.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  margin-bottom: clamp(1.8rem, 4.5svh, 3rem);
 }
-@media (max-width: 600px){
-  .hero-title{ font-size: 11.2vw; }
+.hero-title em{ font-style: normal; color: var(--accent); }
+.hero-grid{
+  display: grid;
+  grid-template: "film intro" 1fr "film info" auto / minmax(0, 2.05fr) minmax(0, 1fr);
+  column-gap: clamp(1.75rem, 3vw, 2.75rem);
 }
-.hero-title .accent{ color: var(--accent); }
-.hero-sub{
-  color: var(--muted);
-  font-size: clamp(1rem, 1.5vw, 1.2rem);
-  max-width: 52ch;
-  margin-bottom: 2.4rem;
-}
-.hero-cta{
-  display: flex;
-  align-items: center;
-  gap: 2rem;
-  flex-wrap: wrap;
-}
-.scroll-hint{
-  position: absolute;
-  bottom: 2rem;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.7rem;
-  color: var(--muted);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-.scroll-hint::after{
-  content: "";
-  width: 1px;
-  height: 44px;
-  background: linear-gradient(rgba(232, 163, 61, 1) 0%, rgba(232, 163, 61, 0.82) 19%, rgba(232, 163, 61, 0.61) 36%, rgba(232, 163, 61, 0.4) 52%, rgba(232, 163, 61, 0.21) 67%, rgba(232, 163, 61, 0.075) 82%, rgba(232, 163, 61, 0.02) 92%, rgba(232, 163, 61, 0) 100%);
-}
-@media (prefers-reduced-motion: no-preference){
-  .scroll-hint::after{ animation: hint-drop 2s ease-in-out infinite; }
-}
-@keyframes hint-drop{
-  0%{ transform: scaleY(0); transform-origin: top; }
-  45%{ transform: scaleY(1); transform-origin: top; }
-  55%{ transform: scaleY(1); transform-origin: bottom; }
-  100%{ transform: scaleY(0); transform-origin: bottom; }
+.hero-intro{ grid-area: intro; }
+.film{ grid-area: film; }
+.film-info{ grid-area: info; align-self: end; margin-top: 2rem; }
+.hero-sub{ font-size: clamp(1.0625rem, 1.35vw, 1.2rem); line-height: 1.55; margin-bottom: 1.8rem; }
+.hero-cta{ display: flex; align-items: center; gap: 1.1rem 1.6rem; flex-wrap: wrap; }
+.film-info h2{ font-size: 1.25rem; margin-bottom: 0.8rem; }
+
+/* Two column credits, like the end of a film */
+.credits{ font-size: 0.95rem; line-height: 1.45; }
+.credits div{ display: grid; grid-template-columns: 5.5rem 1fr; gap: 1rem; padding: 0.5rem 0; border-top: 1px solid var(--line); }
+.credits dt{ color: var(--muted); }
+@media (max-width: 860px){
+  .hero-title{ font-size: 11.5vw; margin-bottom: 1.4rem; }
+  .hero-grid{ grid-template: "intro" "film" "info" / minmax(0, 1fr); row-gap: 1.9rem; }
+  .film-info{ margin-top: -0.4rem; }
 }
 
 /* ============================================================================
@@ -397,101 +327,38 @@ section{ position: relative; padding: clamp(5rem, 11svh, 9rem) 0; }
   border: 0;
 }
 /* ============================================================================
-   11. TWO DOORS (SERVICES)
+   11. SERVICES (rate list)
    ============================================================================ */
-.doors{
+.rates{ margin-top: clamp(2.5rem, 6svh, 4rem); }
+.rate-group{
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
-  margin-top: 3rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.05fr);
+  column-gap: clamp(1.75rem, 3vw, 2.75rem);
+  border-top: 1px solid var(--text);
 }
-.door{
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: clamp(1.8rem, 3.4vw, 3rem);
-  background: rgba(245, 242, 235, 0.02);
-  display: flex;
-  flex-direction: column;
-  transition: border-color 0.4s ease, background 0.4s ease, transform 0.4s ease;
-}
-.door:hover{
-  border-color: rgba(232, 163, 61, 0.4);
-  background: rgba(245, 242, 235, 0.035);
-  transform: translateY(-4px);
-}
-.door-tag{
-  font-size: 0.8rem;
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 1.4rem;
-}
-.door h3{
-  font-size: clamp(1.5rem, 2.4vw, 2.1rem);
-  margin-bottom: 1rem;
-}
-.door > p{
-  color: var(--muted);
-  margin-bottom: 1.6rem;
-}
-.door ul{
-  margin-bottom: 1.8rem;
-  display: flex;
-  flex-direction: column;
-}
-.door li{
-  padding: 0.75rem 0;
-  border-top: 1px solid var(--line);
-  color: var(--text);
-  font-size: 0.98rem;
-  display: flex;
+.rate-group + .rate-group{ margin-top: clamp(2.5rem, 7svh, 4.5rem); }
+.rate-who{ grid-row: span 2; padding-top: 1.4rem; }
+.rate-who h3{ font-size: 1.35rem; margin-bottom: 0.9rem; }
+.rate-who .link-underline{ color: var(--accent); }
+.rate{
+  grid-column: 2;
+  display: grid;
+  grid-template-columns: 1fr auto;
   align-items: baseline;
-  gap: 0.7rem;
+  gap: 0.5rem 1.5rem;
+  padding: 1.4rem 0 1.8rem;
 }
-.door li::before{
-  content: "";
-  flex: none;
-  width: 5px; height: 5px;
-  border-radius: 50%;
-  background: var(--accent);
-  transform: translateY(-2px);
-}
-.door-price{
-  color: var(--muted);
-  font-size: 0.9rem;
-  font-weight: 500;
-  margin-bottom: 1.6rem;
-}
-.door .link-underline{ margin-top: auto; align-self: flex-start; color: var(--accent); }
+.rate + .rate{ border-top: 1px solid var(--line); }
+.rate h4{ font-size: clamp(1.5rem, 2.6vw, 2.2rem); font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; }
+.price{ color: var(--accent); font-weight: 500; }
+.rate p{ grid-column: 1 / -1; color: var(--muted); max-width: 62ch; }
 @media (max-width: 860px){
-  .doors{ grid-template-columns: 1fr; }
+  .rate-group{ grid-template-columns: minmax(0, 1fr); }
+  .rate-who{ grid-row: auto; display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 1.1rem 0; }
+  .rate-who h3{ margin: 0; font-size: 1.15rem; }
+  .rate{ grid-column: 1; border-top: 1px solid var(--line); }
 }
 
-/* ============================================================================
-   12. SELECTED WORK
-   ============================================================================ */
-.work-card{
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: rgba(245, 242, 235, 0.02);
-  overflow: hidden;
-  margin-top: 3rem;
-}
-.work-card .embed{
-  border: none;
-  border-bottom: 1px solid var(--line);
-  border-radius: 0;
-}
-.work-body{ padding: 1.5rem; }
-.work-body h3{
-  font-size: 1.25rem;
-  margin-bottom: 0.7rem;
-}
-.work-what{
-  color: var(--muted);
-  font-size: 0.95rem;
-}
 /* ============================================================================
    14. PROCESS
    ============================================================================ */
@@ -532,10 +399,9 @@ section{ position: relative; padding: clamp(5rem, 11svh, 9rem) 0; }
    ============================================================================ */
 .about-grid{
   display: grid;
-  grid-template-columns: minmax(260px, 420px) 1fr;
-  gap: clamp(2rem, 5vw, 5rem);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.05fr);
+  gap: clamp(1.75rem, 5vw, 5rem);
   align-items: center;
-  margin-top: 3rem;
 }
 .about-photo{
   aspect-ratio: 4 / 5;
@@ -552,66 +418,41 @@ section{ position: relative; padding: clamp(5rem, 11svh, 9rem) 0; }
 }
 .about-grid > *{ min-width: 0; }
 img.about-photo{ width: 100%; height: auto; padding: 0; }
-.about-text p:not(.pull-line){ color: var(--muted); margin-bottom: 1.4rem; }
-.pull-line{
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(1.6rem, 3.4vw, 2.6rem);
-  line-height: 1.2;
-  letter-spacing: -0.02em;
-  color: var(--text);
-  margin-top: 1.8rem;
-}
+.about-text p{ color: var(--muted); max-width: 60ch; margin-bottom: 1.8rem; }
+.about-text .credits div{ grid-template-columns: 11rem 1fr; }
+.pull-line{ font-size: clamp(2rem, 4.4vw, 3.6rem); max-width: 15ch; margin-bottom: 1.6rem; }
 .pull-line em{ font-style: normal; color: var(--accent); }
 @media (max-width: 860px){
   .about-grid{ grid-template-columns: 1fr; }
-  .about-photo{ max-width: 380px; }
+  .about-photo{ max-width: 320px; }
+  .about-text .credits div{ grid-template-columns: 9.5rem 1fr; }
 }
 
 /* ============================================================================
    17. CONTACT
    ============================================================================ */
-.contact{
-  min-height: 92svh;
-  display: flex;
-  align-items: center;
-  text-align: center;
-  background:
-    radial-gradient(ellipse 60% 45% at 50% 60%, rgba(232, 163, 61, 0.14) 0%, rgba(232, 163, 61, 0.115) 13%, rgba(232, 163, 61, 0.085) 25%, rgba(232, 163, 61, 0.056) 36%, rgba(232, 163, 61, 0.029) 47%, rgba(232, 163, 61, 0.011) 57%, rgba(232, 163, 61, 0.003) 64%, rgba(232, 163, 61, 0) 70%);
+.contact{ background: var(--accent); color: var(--on-accent); }
+.contact ::selection{ background: var(--on-accent); color: var(--accent); }
+.contact-grid{
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 5.5rem);
+  align-items: start;
 }
-.contact-title{
-  font-size: clamp(2.6rem, 8vw, 7.6rem);
-  letter-spacing: -0.03em;
-  max-width: 14ch;
-  margin: 0 auto 2.6rem;
-}
-.contact-title .accent{ color: var(--accent); }
-.contact-lead{
-  color: var(--muted);
-  font-size: clamp(1rem, 1.4vw, 1.15rem);
-  max-width: 46ch;
-  margin: 0 auto 2.6rem;
-}
-.contact-meta{
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 2rem;
-  flex-wrap: wrap;
-  color: var(--muted);
-  font-size: 0.95rem;
-}
-.contact-meta a:hover{ color: var(--text); }
+.contact-title{ font-size: clamp(2.7rem, 6.4vw, 5.8rem); line-height: 0.98; letter-spacing: -0.035em; margin-bottom: 1.8rem; }
+.contact-lead{ font-size: clamp(1.0625rem, 1.4vw, 1.2rem); max-width: 34ch; margin-bottom: 1.6rem; }
+.contact-meta{ display: flex; gap: 1.8rem; flex-wrap: wrap; font-weight: 600; }
+.contact-meta a{ text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.contact-meta a:hover{ text-decoration-thickness: 2px; }
+.contact-meta a:focus-visible{ outline-color: var(--on-accent); }
+@media (max-width: 860px){ .contact-grid{ grid-template-columns: minmax(0, 1fr); } }
 
-/* Contact form: centered card, left aligned fields */
+/* Contact form: dark card on the amber section */
 .contact-form{
-  max-width: 560px;
-  margin: 0 auto 1.8rem;
-  text-align: left;
-  border: 1px solid var(--line);
+  color: var(--text);
   border-radius: var(--radius);
-  background: rgba(245, 242, 235, 0.02);
-  padding: clamp(1.5rem, 3vw, 2.4rem);
+  background: var(--bg);
+  padding: clamp(1.4rem, 3vw, 2.4rem);
 }
 .hidden-field{ display: none; }
 .field{ margin-bottom: 1.1rem; }
@@ -630,7 +471,7 @@ img.about-photo{ width: 100%; height: auto; padding: 0; }
   font-family: var(--font-body);
   font-size: 1rem;
   color: var(--text);
-  background: rgba(11, 10, 8, 0.6);
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 0.8rem 0.95rem;
@@ -691,25 +532,62 @@ img.about-photo{ width: 100%; height: auto; padding: 0; }
 .footer-links a:hover{ color: var(--text); }
 
 /* ============================================================================
-   18b. WHY IT WORKS (benefits strip)
+   18b. WHAT I DO (editing timeline)
+   Each row is one track. --p is how far the playhead has travelled; without
+   JavaScript, or with reduced motion, it stays at 100% and every clip is lit.
    ============================================================================ */
-.benefits{
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2.75rem 1.5rem;
-  margin-top: 3rem;
+.panel{ background: var(--surface); border-block: 1px solid var(--line); }
+.timeline{
+  --p: 100%;
+  --cols: minmax(0, 1fr) minmax(0, 1.45fr);
+  --gap: clamp(1.75rem, 3vw, 2.75rem);
+  margin-top: clamp(2rem, 5svh, 3.5rem);
 }
-.benefit{
-  border-top: 1px solid var(--line);
-  padding-top: 1.6rem;
+.tl-row{ display: grid; grid-template-columns: var(--cols); column-gap: var(--gap); border-top: 1px solid var(--line); }
+.tl-text{ padding: 1.35rem 0 1.5rem; }
+.tl-text h3{ font-size: 1.35rem; margin-bottom: 0.5rem; }
+.tl-text p{ color: var(--muted); font-size: 1rem; line-height: 1.55; max-width: 46ch; }
+.track{ position: relative; overflow: hidden; background: rgba(var(--shadow), 0.55); min-height: 6.5rem; }
+/* Not played yet: everything right of the playhead is dimmed */
+.track::after{ content: ""; position: absolute; inset: 0 0 0 var(--p); background: rgba(14, 12, 9, 0.74); z-index: 2; }
+.track::before{ content: ""; position: absolute; top: 0; bottom: 0; left: var(--p); width: 2px; background: var(--text); z-index: 3; }
+.mark{ position: absolute; top: 0; bottom: 0; left: 70%; border-left: 1px dashed rgba(245, 242, 235, 0.38); z-index: 1; }
+.ruler{
+  position: relative;
+  height: 2.4rem;
+  margin-left: calc((100% - var(--gap)) / 2.45 + var(--gap));
+  background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 5%) left bottom / 100% 7px no-repeat;
 }
-.benefit h3{
-  font-size: 1.35rem;
-  margin-bottom: 0.7rem;
-}
-.benefit p{ color: var(--muted); font-size: 0.96rem; }
+.ruler span{ position: absolute; left: 70%; bottom: 0; padding: 0 0 0.75rem 0.6rem; border-left: 1px dashed rgba(245, 242, 235, 0.38); font-size: 0.88rem; line-height: 1; white-space: nowrap; }
+
+.clip{ position: absolute; top: 16%; bottom: 16%; border-radius: 3px; background: var(--c); overflow: hidden; }
+.clip.hi{ bottom: 54%; }
+.clip.lo{ top: 54%; }
+.clip svg, .levels{ position: absolute; inset: 0; width: 100%; height: 100%; }
+.clip svg{ padding: 6% 0; }
+.clip path{ stroke: var(--w); stroke-width: 1.5; vector-effect: non-scaling-stroke; fill: none; }
+.clip path.solid{ stroke: none; fill: var(--w); }
+.voice{ --c: #4A3416; --w: #E8A33D; }
+.pict{ --c: #6D675C; }
+.music{ --c: #1D3A2B; --w: #62B388; }
+.sfx{ --c: #55AAB5; }
+.riser{ clip-path: polygon(0 100%, 100% 0, 100% 100%); border-radius: 0; }
+.hit{ clip-path: polygon(0 0, 14% 0, 34% 62%, 100% 92%, 100% 100%, 0 100%); border-radius: 0; }
+.room{ --c: #244A50; }
+.text{ --c: #D47F92; }
+.broll{ --c: #7F7BC4; }
+.grade{ background: linear-gradient(90deg, #3E5C78, #8A6A8F 45%, #C97F4A 72%, #E0A55A); }
+.levels{ top: 54%; height: 34%; }
+.levels path{ fill: none; stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+.lv-voice{ stroke: #E8A33D; }
+.lv-music{ stroke: #62B388; }
 @media (max-width: 860px){
-  .benefits{ grid-template-columns: 1fr; gap: 1.75rem; }
+  .timeline{ --cols: minmax(0, 1fr); }
+  .ruler{ margin-left: 0; }
+  .ruler span{ left: auto; right: 30%; padding: 0 0.6rem 0.75rem 0; border-left: 0; border-right: 1px dashed rgba(245, 242, 235, 0.38); }
+  .tl-row{ border-top: 0; margin-bottom: 1.9rem; }
+  .track{ order: -1; min-height: 5.25rem; }
+  .tl-text{ padding: 0.95rem 0 0; }
 }
 
 /* ============================================================================
@@ -728,6 +606,8 @@ img.about-photo{ width: 100%; height: auto; padding: 0; }
   will-change: transform;
 }
 .sticky-cta.visible{ transform: translateY(0); }
+/* The top bar already has the button on wide screens */
+@media (min-width: 861px){ .sticky-cta{ display: none; } }
 .sticky-cta-inner{
   display: flex;
   align-items: center;
@@ -755,16 +635,10 @@ img.about-photo{ width: 100%; height: auto; padding: 0; }
     animation: none !important;
     transition: none !important;
   }
-  .hero-canvas{ display: none !important; }
 }
 </style>
 </head>
 <body>
-
-<!-- ==========================================================================
-     FILM OVERLAY: vignette across the whole page
-     ========================================================================== -->
-<div class="vignette" aria-hidden="true"></div>
 
 <!-- ==========================================================================
      NAVIGATION
@@ -777,9 +651,7 @@ img.about-photo{ width: 100%; height: auto; padding: 0; }
     <nav class="nav-links" aria-label="Main">
       <a href="#work">Work</a>
       <a href="#services">Services</a>
-      <a href="#process">Process</a>
       <a href="#about">About</a>
-      <a href="#contact">Contact</a>
       <a href="https://guide.jbobby.com/" class="nav-guide">Free guide</a>
       <a href="https://calendly.com/jbobbycreative/intro-call" class="btn" target="_blank" rel="noopener">Book a call</a>
     </nav>
@@ -793,7 +665,6 @@ img.about-photo{ width: 100%; height: auto; padding: 0; }
 <nav class="menu-overlay" id="menu-overlay" aria-label="Mobile">
   <a href="#work">Work</a>
   <a href="#services">Services</a>
-  <a href="#process">Process</a>
   <a href="#about">About</a>
   <a href="#contact">Contact</a>
   <a href="https://guide.jbobby.com/">Free guide</a>
@@ -803,125 +674,132 @@ img.about-photo{ width: 100%; height: auto; padding: 0; }
 <main id="top">
 
   <!-- ========================================================================
-       HERO: 3D audio waveform behind, headline in front
+       HERO: headline, the video, and who it is by, all in the first screen
        ======================================================================== -->
   <section class="hero" id="hero">
-    <canvas class="hero-canvas" id="hero-canvas" aria-hidden="true"></canvas>
-    <div class="wrap hero-content">
+    <div class="wrap">
       <h1 class="hero-title" id="hero-title">
-        <span class="line"><span class="line-inner">Stories you <em class="accent" style="font-style:normal">hear</em></span></span>
+        <span class="line"><span class="line-inner">Stories you <em>hear</em></span></span>
         <span class="line"><span class="line-inner">before you see.</span></span>
       </h1>
-      <p class="hero-sub" data-reveal>Story first editing for creators and brands. I'm John Bobby. You send raw footage, and I send back a long form YouTube video that's cut, scored, mixed and colored.</p>
-      <div class="hero-cta" data-reveal>
-        <a href="https://calendly.com/jbobbycreative/intro-call" class="btn" target="_blank" rel="noopener">Book a call</a>
-        <a href="#work" class="link-underline">Watch an edit</a>
-      </div>
-    </div>
-    <div class="scroll-hint" aria-hidden="true">Scroll</div>
-  </section>
-
-  <!-- ========================================================================
-       SELECTED WORK
-       ======================================================================== -->
-  <section id="work">
-    <div class="wrap">
-      <div class="label" data-reveal>Work</div>
-      <h2 class="section-title reveal-lines">A recent edit.</h2>
-
-      <article class="work-card" data-reveal>
+      <div class="hero-grid">
+        <div class="hero-intro" data-reveal>
+          <p class="hero-sub">Story first editing for creators and brands. I'm John Bobby. You send raw footage, and I send back a long form YouTube video that's cut, scored, mixed and colored.</p>
+          <div class="hero-cta">
+            <a href="https://calendly.com/jbobbycreative/intro-call" class="btn" target="_blank" rel="noopener">Book a call</a>
+            <a href="#contact" class="link-underline">Send a message</a>
+          </div>
+        </div>
+        <div class="film" id="work" data-reveal>
           <div class="embed" data-embed="https://www.youtube-nocookie.com/embed/9JXHfl-8irM?rel=0&amp;modestbranding=1&amp;playsinline=1" data-embed-title="Meaty Loafy">
             <a href="https://youtu.be/9JXHfl-8irM" target="_blank" rel="noopener">Watch Meaty Loafy on YouTube</a>
           </div>
-          <div class="work-body">
-            <h3>Meaty Loafy</h3>
-            <p class="work-what">Sample edit, 7.5 minutes long.</p>
-          </div>
-        </article>
-    </div>
-  </section>
-
-  <!-- ========================================================================
-       WHAT I DO: the six parts of a full edit
-       ======================================================================== -->
-  <section id="what">
-    <div class="wrap">
-      <div class="label" data-reveal>What I do</div>
-      <h2 class="section-title reveal-lines">What goes into a full edit.</h2>
-      <p class="section-intro" data-reveal>I do all of this myself, from the first watch to the final export.</p>
-      <div class="benefits">
-        <div class="benefit" data-reveal>
-          <h3>Story</h3>
-          <p>I watch all of your footage first. Then I cut the talking until it makes sense with your eyes closed, before I touch the picture.</p>
         </div>
-        <div class="benefit" data-reveal>
-          <h3>Pacing</h3>
-          <p>I trim every cut to the frame, speed up what drags, and leave room around the moments that need it.</p>
-        </div>
-        <div class="benefit" data-reveal>
-          <h3>Music</h3>
-          <p>I pick tracks by feeling and change them as the video changes, so the music peaks where your story does.</p>
-        </div>
-        <div class="benefit" data-reveal>
-          <h3>Sound design</h3>
-          <p>Impacts on reveals, a rise before a payoff, room tone underneath. Sometimes it's a beat of silence right before the big moment.</p>
-        </div>
-        <div class="benefit" data-reveal>
-          <h3>B-roll and text</h3>
-          <p>B-roll shows what you're talking about. Text goes on the few lines that deserve it, so it still means something when it appears.</p>
-        </div>
-        <div class="benefit" data-reveal>
-          <h3>Color and mix</h3>
-          <p>I match your shots and grade them for mood. Your voice always sits on top of the music, at an even volume from start to end.</p>
+        <div class="film-info" data-reveal>
+          <h2>Meaty Loafy</h2>
+          <dl class="credits">
+            <div><dt>Type</dt><dd>Sample edit</dd></div>
+            <div><dt>Format</dt><dd>Long form recipe video</dd></div>
+            <div><dt>Length</dt><dd>7.5 minutes</dd></div>
+            <div><dt>Editor</dt><dd>John Bobby</dd></div>
+          </dl>
         </div>
       </div>
     </div>
   </section>
 
   <!-- ========================================================================
-       TWO DOORS (SERVICES)
+       WHAT I DO: the six parts of a full edit, drawn as an editing timeline.
+       The playhead follows the visitor's own scrolling (see home.js).
+       ======================================================================== -->
+  <section class="panel" id="what">
+    <div class="wrap">
+      <h2 class="section-title reveal-lines">What goes into a full edit.</h2>
+      <p class="section-intro" data-reveal>I do all of this myself, from the first watch to the final export.</p>
+      <div class="timeline" id="timeline">
+        <div class="ruler" aria-hidden="true"><span>The big moment</span></div>
+        <div class="tl-row">
+          <div class="tl-text">
+            <h3>Story</h3>
+            <p>I watch all of your footage first. Then I cut the talking until it makes sense with your eyes closed, before I touch the picture.</p>
+          </div>
+          <div class="track" aria-hidden="true"><i class="clip voice" style="left:0%;width:8.65%"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0.6 31v38M3.5 22v56M6.5 8v84M9.4 11v78M12.4 26v49M15.3 34v32M18.2 31v39M21.2 14v72M24.1 7v85M27.1 13v75M30.0 21v58M32.9 32v37M35.9 19v62M38.8 5v89M41.8 7v86M44.7 16v67M47.6 32v36M50.6 21v58M53.5 15v70M56.5 7v85M59.4 22v55M62.4 14v71M65.3 31v38M68.2 26v48M71.2 15v69M74.1 10v80M77.1 8v84M80.0 34v33M82.9 31v38M85.9 17v66M88.8 9v81M91.8 10v79M94.7 15v70M97.6 16v67"/></svg></i><i class="clip voice" style="left:9%;width:6.65%"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0.8 27v47M4.6 13v74M8.5 14v73M12.3 12v75M16.2 24v53M20.0 26v48M23.8 19v63M27.7 17v66M31.5 13v74M35.4 19v63M39.2 17v66M43.1 32v35M46.9 28v44M50.8 15v70M54.6 11v77M58.5 23v53M62.3 20v61M66.2 31v38M70.0 17v67M73.8 9v82M77.7 8v84M81.5 25v51M85.4 33v33M89.2 13v74M93.1 6v88M96.9 8v83"/></svg></i><i class="clip voice" style="left:16%;width:11.65%"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0.4 27v47M2.6 13v75M4.8 13v73M7.0 18v64M9.1 13v75M11.3 24v51M13.5 25v51M15.7 13v74M17.8 6v88M20.0 8v84M22.2 20v60M24.3 33v33M26.5 27v47M28.7 17v66M30.9 15v69M33.0 28v45M35.2 35v30M37.4 34v33M39.6 15v70M41.7 11v78M43.9 6v87M46.1 10v79M48.3 25v49M50.4 16v69M52.6 16v68M54.8 13v74M57.0 14v72M59.1 20v59M61.3 35v29M63.5 21v58M65.7 6v88M67.8 10v80M70.0 10v81M72.2 30v39M74.3 30v40M76.5 21v57M78.7 5v89M80.9 7v87M83.0 19v63M85.2 27v45M87.4 20v59M89.6 9v83M91.7 12v75M93.9 9v83M96.1 13v74M98.3 29v43"/></svg></i><i class="clip voice" style="left:28%;width:5.65%"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0.9 24v51M5.5 13v73M10.0 13v74M14.5 13v74M19.1 19v62M23.6 29v42M28.2 17v67M32.7 11v78M37.3 14v71M41.8 18v64M46.4 34v32M50.9 27v46M55.5 20v61M60.0 6v89M64.5 11v79M69.1 7v85M73.6 29v41M78.2 23v54M82.7 14v71M87.3 16v67M91.8 12v75M96.4 32v37"/></svg></i><i class="clip voice" style="left:34%;width:12.65%"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0.4 37v26M2.4 6v88M4.4 12v76M6.4 13v74M8.4 25v49M10.4 31v37M12.4 27v46M14.4 13v75M16.4 10v80M18.4 22v56M20.4 22v56M22.4 30v40M24.4 21v59M26.4 18v65M28.4 13v74M30.4 19v62M32.4 35v30M34.4 22v55M36.4 9v81M38.4 10v80M40.4 18v64M42.4 18v64M44.4 35v31M46.4 15v71M48.4 17v65M50.4 13v75M52.4 19v62M54.4 34v31M56.4 29v42M58.4 17v65M60.4 11v79M62.4 5v90M64.4 15v69M66.4 33v33M68.4 24v52M70.4 20v61M72.4 12v75M74.4 9v82M76.4 18v64M78.4 30v39M80.4 33v34M82.4 13v75M84.4 15v69M86.4 16v69M88.4 16v68M90.4 27v45M92.4 22v57M94.4 13v74M96.4 17v65M98.4 22v56"/></svg></i><i class="clip voice" style="left:47%;width:8.65%"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0.6 24v52M3.5 12v77M6.5 12v77M9.4 17v66M12.4 17v66M15.3 28v44M18.2 21v58M21.2 17v67M24.1 15v69M27.1 16v69M30.0 22v56M32.9 34v33M35.9 23v54M38.8 16v68M41.8 18v65M44.7 12v76M47.6 29v41M50.6 33v34M53.5 19v61M56.5 16v68M59.4 13v74M62.4 14v71M65.3 33v34M68.2 22v56M71.2 19v61M74.1 4v91M77.1 18v64M80.0 17v65M82.9 27v46M85.9 17v67M88.8 13v73M91.8 15v71M94.7 20v59M97.6 30v39"/></svg></i><i class="clip voice" style="left:56%;width:10.65%"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0.5 28v45M2.9 15v69M5.2 15v69M7.6 10v80M10.0 14v72M12.4 31v38M14.8 29v42M17.1 11v78M19.5 11v78M21.9 16v68M24.3 21v58M26.7 34v31M29.0 16v67M31.4 10v80M33.8 12v77M36.2 25v50M38.6 34v31M41.0 21v58M43.3 21v59M45.7 13v74M48.1 17v65M50.5 19v63M52.9 30v40M55.2 16v69M57.6 20v61M60.0 13v74M62.4 21v58M64.8 27v46M67.1 25v50M69.5 13v74M71.9 14v73M74.3 15v69M76.7 21v59M79.0 36v29M81.4 20v61M83.8 14v72M86.2 9v82M88.6 21v58M91.0 27v46M93.3 35v30M95.7 29v41M98.1 20v60"/></svg></i><i class="clip voice" style="left:70%;width:11.65%"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0.4 18v65M2.6 19v62M4.8 11v78M7.0 14v72M9.1 19v62M11.3 28v44M13.5 16v68M15.7 16v67M17.8 16v68M20.0 27v46M22.2 21v57M24.3 29v41M26.5 15v69M28.7 5v90M30.9 13v73M33.0 17v66M35.2 25v50M37.4 20v59M39.6 21v58M41.7 5v91M43.9 6v89M46.1 20v60M48.3 25v50M50.4 28v43M52.6 5v89M54.8 9v81M57.0 19v62M59.1 33v35M61.3 32v36M63.5 14v73M65.7 8v83M67.8 9v83M70.0 13v73M72.2 32v36M74.3 27v46M76.5 23v54M78.7 13v74M80.9 12v75M83.0 19v62M85.2 29v42M87.4 34v33M89.6 14v72M91.7 9v82M93.9 13v75M96.1 33v34M98.3 30v40"/></svg></i><i class="clip voice" style="left:82%;width:18%"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0.3 34v32M1.7 23v54M3.1 11v79M4.4 19v62M5.8 24v51M7.2 32v35M8.6 13v74M10.0 15v69M11.4 12v76M12.8 12v76M14.2 17v66M15.6 31v38M16.9 17v65M18.3 15v70M19.7 13v74M21.1 17v65M22.5 31v39M23.9 17v66M25.3 14v72M26.7 16v69M28.1 12v77M29.4 21v58M30.8 33v34M32.2 28v45M33.6 18v64M35.0 5v90M36.4 25v51M37.8 22v55M39.2 33v34M40.6 18v65M41.9 8v85M43.3 13v74M44.7 11v79M46.1 22v56M47.5 30v39M48.9 20v60M50.3 5v90M51.7 18v65M53.1 26v48M54.4 25v50M55.8 36v28M57.2 9v83M58.6 14v73M60.0 8v83M61.4 26v49M62.8 28v43M64.2 25v50M65.6 11v79M66.9 10v79M68.3 19v63M69.7 35v30M71.1 36v27M72.5 27v46M73.9 9v82M75.3 15v70M76.7 26v48M78.1 32v35M79.4 22v55M80.8 9v82M82.2 6v89M83.6 10v81M85.0 19v61M86.4 22v56M87.8 19v62M89.2 19v61M90.6 8v85M91.9 14v71M93.3 25v49M94.7 30v40M96.1 25v50M97.5 12v77M98.9 14v73"/></svg></i><b class="mark"></b></div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-text">
+            <h3>Pacing</h3>
+            <p>I trim every cut to the frame, speed up what drags, and leave room around the moments that need it.</p>
+          </div>
+          <div class="track" aria-hidden="true"><i class="clip pict" style="left:0%;width:9.65%"></i><i class="clip pict" style="left:10%;width:8.65%"></i><i class="clip pict" style="left:19%;width:7.65%"></i><i class="clip pict" style="left:27%;width:6.65%"></i><i class="clip pict" style="left:34%;width:6.15%"></i><i class="clip pict" style="left:40.5%;width:5.65%"></i><i class="clip pict" style="left:46.5%;width:4.65%"></i><i class="clip pict" style="left:51.5%;width:4.15%"></i><i class="clip pict" style="left:56%;width:3.15%"></i><i class="clip pict" style="left:59.5%;width:2.65%"></i><i class="clip pict" style="left:62.5%;width:2.15%"></i><i class="clip pict" style="left:65%;width:1.65%"></i><i class="clip pict" style="left:70%;width:19.65%"></i><i class="clip pict" style="left:90%;width:10%"></i><b class="mark"></b></div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-text">
+            <h3>Music</h3>
+            <p>I pick tracks by feeling and change them as the video changes, so the music peaks where your story does.</p>
+          </div>
+          <div class="track" aria-hidden="true"><i class="clip music" style="left:0%;width:33.4%"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="solid" d="M0 38L3 37L6 35L8 34L11 31L14 34L17 30L19 33L22 33L25 32L28 33L31 35L33 37L36 37L39 39L42 39L44 41L47 41L50 41L53 43L56 42L58 40L61 40L64 40L67 39L69 38L72 34L75 35L78 33L81 31L83 33L86 33L89 30L92 32L94 34L97 33L100 35L100 65L97 67L94 66L92 68L89 70L86 67L83 67L81 69L78 67L75 65L72 66L69 62L67 61L64 60L61 60L58 60L56 58L53 57L50 59L47 59L44 59L42 61L39 61L36 63L33 63L31 65L28 67L25 68L22 67L19 67L17 70L14 66L11 69L8 66L6 65L3 63L0 62Z"/></svg></i><i class="clip music" style="left:33.8%;width:33.2%"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="solid" d="M0 38L3 39L6 37L8 36L11 37L14 36L17 38L19 37L22 36L25 35L28 34L31 36L33 36L36 34L39 34L42 32L44 34L47 31L50 30L53 29L56 28L58 28L61 29L64 28L67 27L69 24L72 27L75 25L78 20L81 23L83 23L86 22L89 17L92 17L94 11L97 10L100 8L100 92L97 90L94 89L92 83L89 83L86 78L83 77L81 77L78 80L75 75L72 73L69 76L67 73L64 72L61 71L58 72L56 72L53 71L50 70L47 69L44 66L42 68L39 66L36 66L33 64L31 64L28 66L25 65L22 64L19 63L17 62L14 64L11 63L8 64L6 63L3 61L0 62Z"/></svg></i><i class="clip music" style="left:70%;width:30%"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path class="solid" d="M0 11L3 13L6 13L8 10L11 9L14 12L17 14L19 13L22 12L25 12L28 12L31 12L33 14L36 18L39 13L42 18L44 16L47 18L50 16L53 21L56 21L58 21L61 22L64 18L67 21L69 23L72 23L75 20L78 23L81 25L83 22L86 24L89 22L92 28L94 26L97 25L100 26L100 74L97 75L94 74L92 72L89 78L86 76L83 78L81 75L78 77L75 80L72 77L69 77L67 79L64 82L61 78L58 79L56 79L53 79L50 84L47 82L44 84L42 82L39 87L36 82L33 86L31 88L28 88L25 88L22 88L19 87L17 86L14 88L11 91L8 90L6 87L3 87L0 89Z"/></svg></i><b class="mark"></b></div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-text">
+            <h3>Sound design</h3>
+            <p>Impacts on reveals, a rise before a payoff, room tone underneath. Sometimes it's a beat of silence right before the big moment.</p>
+          </div>
+          <div class="track" aria-hidden="true"><i class="clip sfx hi" style="left:9.6%;width:1.6%"></i><i class="clip sfx hi" style="left:27%;width:1.6%"></i><i class="clip sfx hi" style="left:33.8%;width:2.4%"></i><i class="clip sfx hi" style="left:46.5%;width:1.6%"></i><i class="clip sfx hi riser" style="left:56%;width:11%"></i><i class="clip sfx hi hit" style="left:70%;width:8%"></i><i class="clip sfx lo room" style="left:0%;width:67%"></i><i class="clip sfx lo room" style="left:70%;width:30%"></i><b class="mark"></b></div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-text">
+            <h3>B-roll and text</h3>
+            <p>B-roll shows what you're talking about. Text goes on the few lines that deserve it, so it still means something when it appears.</p>
+          </div>
+          <div class="track" aria-hidden="true"><i class="clip text hi" style="left:12%;width:6%"></i><i class="clip text hi" style="left:40.5%;width:5%"></i><i class="clip text hi" style="left:70%;width:11%"></i><i class="clip broll lo" style="left:4%;width:7%"></i><i class="clip broll lo" style="left:19%;width:8%"></i><i class="clip broll lo" style="left:34%;width:6%"></i><i class="clip broll lo" style="left:46.5%;width:9%"></i><i class="clip broll lo" style="left:84%;width:12%"></i><b class="mark"></b></div>
+        </div>
+        <div class="tl-row">
+          <div class="tl-text">
+            <h3>Color and mix</h3>
+            <p>I match your shots and grade them for mood. Your voice always sits on top of the music, at an even volume from start to end.</p>
+          </div>
+          <div class="track" aria-hidden="true"><i class="clip grade hi" style="left:0%;width:100%"></i><svg class="levels" viewBox="0 0 100 100" preserveAspectRatio="none"><path class="lv-voice" d="M0 22H67M70 22H100"/><path class="lv-music" d="M0 74H30L36 66H50L56 74H67M70 58L78 72H100"/></svg><b class="mark"></b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SERVICES: a rate list, grouped by who it is for
        ======================================================================== -->
   <section id="services">
     <div class="wrap">
-      <div class="label" data-reveal>Services</div>
       <h2 class="section-title reveal-lines">Four ways to work with me.</h2>
-      <p class="section-intro" data-reveal>
-        Full edits and retainers are for people who make videos. Feedback and consulting are for people who edit them.
-      </p>
 
-      <div class="doors">
-        <!-- Service 1: full edits -->
-        <article class="door" data-reveal>
-          <div class="door-tag">Editing</div>
-          <h3>Full edits</h3>
-          <p>One long form video, start to finish: story, pacing, music, sound design, color and mix. You send the footage and get back a file that's ready to upload. I also cut promotional videos and short ads.</p>
-          <p class="door-price">Per video.</p>
-          <a href="https://calendly.com/jbobbycreative/intro-call" class="link-underline" target="_blank" rel="noopener">Book a call</a>
-        </article>
-        <!-- Service 2: monthly retainers -->
-        <article class="door" data-reveal>
-          <div class="door-tag">Ongoing</div>
-          <h3>Monthly retainers</h3>
-          <p>The same full edit on every video, with a set number each month, priority turnaround and one consistent style. Best if you post long form regularly.</p>
-          <p class="door-price">From $1,200/month.</p>
-          <a href="https://calendly.com/jbobbycreative/intro-call" class="link-underline" target="_blank" rel="noopener">Book a call</a>
-        </article>
-        <!-- Service 3: editing feedback -->
-        <article class="door" data-reveal>
-          <div class="door-tag">Feedback</div>
-          <h3>Editing feedback</h3>
-          <p>Send me a cut you're stuck on. I'll tell you what works, where it drags, and exactly what to change in the pacing and the sound.</p>
-          <p class="door-price">Per review.</p>
-          <a href="https://calendly.com/jbobbycreative/intro-call" class="link-underline" target="_blank" rel="noopener">Book a call</a>
-        </article>
-        <!-- Service 4: consulting for editors -->
-        <article class="door" data-reveal>
-          <div class="door-tag">Coaching</div>
-          <h3>Consulting for editors</h3>
-          <p>One to one sessions for editors who want stronger storytelling and audio. We cover workflow, sound design, when to cut and how long to hold a moment.</p>
-          <p class="door-price">Hourly.</p>
-          <a href="https://calendly.com/jbobbycreative/intro-call" class="link-underline" target="_blank" rel="noopener">Book a call</a>
-        </article>
+      <div class="rates">
+        <div class="rate-group" data-reveal>
+          <div class="rate-who">
+            <h3>If you make videos</h3>
+            <a href="https://calendly.com/jbobbycreative/intro-call" class="link-underline" target="_blank" rel="noopener">Book a call</a>
+          </div>
+          <div class="rate">
+            <h4>Full edits</h4><span class="price">Per video</span>
+            <p>One long form video, start to finish: story, pacing, music, sound design, color and mix. You send the footage and get back a file that's ready to upload. I also cut promotional videos and short ads.</p>
+          </div>
+          <div class="rate">
+            <h4>Monthly retainers</h4><span class="price">From $1,200/month</span>
+            <p>The same full edit on every video, with a set number each month, priority turnaround and one consistent style. Best if you post long form regularly.</p>
+          </div>
+        </div>
+        <div class="rate-group" data-reveal>
+          <div class="rate-who">
+            <h3>If you edit videos</h3>
+            <a href="#contact" class="link-underline">Send a message</a>
+          </div>
+          <div class="rate">
+            <h4>Editing feedback</h4><span class="price">Per review</span>
+            <p>Send me a cut you're stuck on. I'll tell you what works, where it drags, and exactly what to change in the pacing and the sound.</p>
+          </div>
+          <div class="rate">
+            <h4>Consulting for editors</h4><span class="price">Hourly</span>
+            <p>One to one sessions for editors who want stronger storytelling and audio. We cover workflow, sound design, when to cut and how long to hold a moment.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -931,7 +809,6 @@ img.about-photo{ width: 100%; height: auto; padding: 0; }
        ======================================================================== -->
   <section id="process">
     <div class="wrap process-wrap">
-      <div class="label" data-reveal>Process</div>
       <h2 class="section-title reveal-lines">How it works.</h2>
 
       <div class="steps">
@@ -962,10 +839,13 @@ img.about-photo{ width: 100%; height: auto; padding: 0; }
       <div class="about-grid">
         <img class="about-photo" src="assets/john-bobby.jpg" alt="John Bobby, video editor" width="800" height="1067" loading="lazy" style="object-fit:cover;" data-reveal>
         <div class="about-text" data-reveal>
-          <h2 class="label">About</h2>
-          <p>I've been editing for four years. Most of it was long form YouTube for creators in travel and martial arts, plus promotional videos for dental clinics and some short ads.</p>
-          <p>Long form is the part I care about. You can hold someone for thirty seconds by packing things in, but a twenty minute video has to earn their time. I start with sound, because that's where people feel the story.</p>
-          <p class="pull-line">Most editors start with visuals. I start with <em>what you hear.</em></p>
+          <h2 class="pull-line">Most editors start with visuals. I start with <em>what you hear.</em></h2>
+          <p>I've been editing for four years, and most of it was long form YouTube. Long form is the part I care about. You can hold someone for thirty seconds by packing things in, but a twenty minute video has to earn their time. I start with sound, because that's where people feel the story.</p>
+          <dl class="credits">
+            <div><dt>Long form YouTube</dt><dd>Travel and martial arts creators</dd></div>
+            <div><dt>Promotional videos</dt><dd>Dental clinics</dd></div>
+            <div><dt>Also</dt><dd>Short ads</dd></div>
+          </dl>
         </div>
       </div>
     </div>
@@ -976,12 +856,19 @@ img.about-photo{ width: 100%; height: auto; padding: 0; }
        CONTACT
        ======================================================================== -->
   <section class="contact" id="contact">
-    <div class="wrap">
-      <h2 class="contact-title reveal-lines">
-        <span class="line"><span class="line-inner">Let's make something</span></span>
-        <span class="line"><span class="line-inner">people <span class="accent">feel.</span></span></span>
-      </h2>
-      <p class="contact-lead" data-reveal>Tell me what you're working on and I'll reply by email.</p>
+    <div class="wrap contact-grid">
+      <div class="contact-words">
+        <h2 class="contact-title reveal-lines">
+          <span class="line"><span class="line-inner">Let's make</span></span>
+          <span class="line"><span class="line-inner">something</span></span>
+          <span class="line"><span class="line-inner">people feel.</span></span>
+        </h2>
+        <p class="contact-lead">Tell me what you're working on and I'll reply by email.</p>
+        <div class="contact-meta">
+          <a href="mailto:john@jbobby.com">john@jbobby.com</a>
+          <a href="https://www.instagram.com/johnbobby_editor/" target="_blank" rel="noopener">Instagram</a>
+        </div>
+      </div>
 
       <!-- ------------------------------------------------------------------
            CONTACT FORM (Netlify Forms, no backend needed)
@@ -993,7 +880,7 @@ img.about-photo{ width: 100%; height: auto; padding: 0; }
            The JavaScript below shows a thank you message without a page
            reload. If JavaScript is off, the form still submits normally.
            ------------------------------------------------------------------ -->
-      <form class="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" data-reveal>
+      <form class="contact-form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
         <!-- Netlify needs this hidden field to match the submission -->
         <input type="hidden" name="form-name" value="contact">
         <!-- Honeypot: hidden from people, quietly catches spam bots -->
@@ -1027,11 +914,6 @@ img.about-photo{ width: 100%; height: auto; padding: 0; }
         <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
       </form>
 
-
-      <div class="contact-meta" data-reveal>
-        <a href="mailto:john@jbobby.com">john@jbobby.com</a>
-        <a href="https://www.instagram.com/johnbobby_editor/" target="_blank" rel="noopener">Instagram</a>
-      </div>
     </div>
   </section>
 
@@ -1065,10 +947,9 @@ img.about-photo{ width: 100%; height: auto; padding: 0; }
 
 <!-- ==========================================================================
      LIBRARIES (served from this site)
-     Three.js (hero wave), GSAP + ScrollTrigger (fade-ins). All optional:
+     GSAP + ScrollTrigger (fade-ins). Optional:
      the page still reads fine if any of them fail to load.
      ========================================================================== -->
-<script src="assets/vendor/three-0.160.0.min.js"></script>
 <script src="assets/vendor/gsap-3.12.5.min.js"></script>
 <script src="assets/vendor/scrolltrigger-3.12.5.min.js"></script>
 
