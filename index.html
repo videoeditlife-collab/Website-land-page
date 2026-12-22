@@ -22,14 +22,12 @@
 <link rel="icon" href="assets/icon-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 
-<!-- Google Fonts: Space Grotesk for headings, Inter for body -->
-<link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<!-- Font: Schibsted Grotesk, one family for headings and body -->
+<link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 
 <style>
-/* Fonts are served from this site, so no outside company is involved */
-@font-face{ font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
-@font-face{ font-family: "Inter"; src: url("assets/fonts/inter-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+/* The font is served from this site, so no outside company is involved */
+@font-face{ font-family: "Schibsted Grotesk"; src: url("assets/fonts/schibsted-grotesk-latin.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
 
 /* ============================================================================
    1. DESIGN TOKENS AND RESET
@@ -45,8 +43,8 @@
   --accent: #E8A33D;
   --line: rgba(245, 242, 235, 0.12);      /* thin 1px dividers */
   --radius: 8px;                           /* max corner rounding */
-  --font-display: "Space Grotesk", sans-serif;
-  --font-body: "Inter", sans-serif;
+  --font-display: "Schibsted Grotesk", system-ui, sans-serif;
+  --font-body: "Schibsted Grotesk", system-ui, sans-serif;
   --nav-h: 76px;
 }
 
@@ -162,7 +160,8 @@ section{ position: relative; padding: clamp(5rem, 11svh, 9rem) 0; }
 }
 
 /* Masked line reveals: each .line clips its child so GSAP can slide it up */
-.line{ display: block; overflow: hidden; }
+/* Extra room below each line so the tails of g, y and p are not cut off */
+.line{ display: block; overflow: hidden; padding-bottom: 0.2em; margin-bottom: -0.2em; }
 .line-inner{ display: block; will-change: transform; }
 
 /* ============================================================================

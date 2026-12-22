@@ -107,7 +107,7 @@ if (contactForm && formStatus){
    -------------------------------------------------------------------------- */
 if (hasGSAP && !reduceMotion){
   gsap.timeline()
-    .fromTo("#hero-title .line-inner", { yPercent: 110 }, { yPercent: 0, duration: 0.9, stagger: 0.1, ease: "power4.out" }, 0)
+    .fromTo("#hero-title .line-inner", { yPercent: 130 }, { yPercent: 0, duration: 0.9, stagger: 0.1, ease: "power4.out" }, 0)
     .fromTo("#hero [data-reveal]", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08, ease: "power3.out" }, 0.25)
     .from(".scroll-hint", { opacity: 0, duration: 0.6 }, 0.6);
 }
@@ -189,7 +189,7 @@ if (hasST && !reduceMotion){
       lines = h.querySelectorAll(".line-inner");
     }
     gsap.fromTo(lines,
-      { yPercent: 110 },
+      { yPercent: 130 },
       {
         yPercent: 0, duration: 1.1, stagger: 0.12, ease: "power4.out",
         scrollTrigger: { trigger: h, start: "top 86%", once: true }
