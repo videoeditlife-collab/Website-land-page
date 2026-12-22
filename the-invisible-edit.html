@@ -1,3 +1,6 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Invisible Edit: a free field guide for video editors | John Bobby Creative</title>
@@ -7,27 +10,22 @@
      site. Remove this line if you want the page to rank on its own. -->
 <meta name="robots" content="noindex, follow">
 
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A0A0A'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23E8A33D' stroke-width='2'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#0B0A08">
+<link rel="canonical" href="https://guide.jbobby.com/">
 
-<!-- ============================================================================
-     BEFORE THIS PAGE GOES LIVE
-     ============================================================================
-     1. DONE — both forms post to Kit landing page 10223169 (its built-in form). If that ever changes, the
-        id appears twice below in the form action URLs.
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Invisible Edit: a free guide for video editors">
+<meta property="og:description" content="28 pages on cutting for story, and why the best editing goes unnoticed.">
+<meta property="og:url" content="https://guide.jbobby.com/">
+<meta property="og:site_name" content="John Bobby Creative">
+<meta property="og:image" content="https://guide.jbobby.com/assets/guide-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Invisible Edit, a free guide for video editors, beside its cover">
+<meta name="twitter:card" content="summary_large_image">
 
-     2. In Kit, set the form's Incentive Email to deliver the guide:
-        Form Settings -> Incentive email -> attach or link
-        assets/the-invisible-edit.pdf. Nothing in this file sends the PDF —
-        Kit does. This page only collects the name and email.
-
-     3. assets/the-invisible-edit.pdf currently still contains the template
-        placeholder on its last page ("ADD YOUR OFFER HERE"). Replace the file
-        with the finished export before driving traffic. Same filename means
-        no code change needed.
-
-     4. Social proof is deliberately absent. If you have real testimonials or a
-        real subscriber count, add them — do not invent numbers.
-     ============================================================================ -->
+<link rel="icon" href="assets/icon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -38,9 +36,13 @@
    1. DESIGN TOKENS  (shared with index.html so the two pages feel like one brand)
    ============================================================================ */
 :root{
-  --bg: #0A0A0A;
+  --bg: #0B0A08;
+  --surface: #13110D;
+  --on-accent: #0B0A08;
+  --accent-hover: #F0B355;
+  --shadow: 6, 4, 1;                       /* warm black, matches the page hue */
   --text: #F5F2EB;
-  --muted: #9A948A;
+  --muted: #A39C90;
   --accent: #E8A33D;
   --line: rgba(245, 242, 235, 0.12);
   --radius: 8px;
@@ -62,29 +64,33 @@ body{
   font-size: 1.0625rem;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 img{ max-width: 100%; height: auto; display: block; }
 a{ color: inherit; text-decoration: none; }
 ul{ list-style: none; }
 button{ font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
-::selection{ background: var(--accent); color: #0A0A0A; }
+::selection{ background: var(--accent); color: var(--on-accent); }
+
+/* Keyboard users always see where they are */
+:focus-visible{ outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+.btn:focus-visible{ outline-color: var(--text); border-radius: var(--radius); }
+input:focus-visible, select:focus-visible, textarea:focus-visible{ outline-offset: 2px; border-radius: var(--radius); }
 
 h1, h2, h3{
   font-family: var(--font-display);
   font-weight: 600;
   line-height: 1.05;
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 .wrap{ width: min(1240px, 100% - 3rem); margin-inline: auto; }
 
 /* Overline label */
 .label{
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
+  display: block;
   font-size: 0.8rem;
   font-weight: 500;
   letter-spacing: 0.14em;
@@ -92,13 +98,13 @@ h1, h2, h3{
   color: var(--muted);
   margin-bottom: 1.1rem;
 }
-.label::before{ content:""; width: 22px; height: 1px; background: var(--accent); }
 .label.accent{ color: var(--accent); }
 
 .btn{
   display: inline-block;
+  white-space: nowrap;
   background: var(--accent);
-  color: #0A0A0A;
+  color: var(--on-accent);
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 1rem;
@@ -109,7 +115,7 @@ h1, h2, h3{
 .btn:hover{
   transform: translateY(-2px);
   box-shadow: 0 10px 34px rgba(232, 163, 61, 0.28);
-  background: #f0b355;
+  background: var(--accent-hover);
 }
 
 /* ============================================================================
@@ -120,7 +126,7 @@ h1, h2, h3{
   inset: 0;
   pointer-events: none;
   z-index: 9989;
-  background: radial-gradient(ellipse 90% 80% at 50% 45%, transparent 55%, rgba(0,0,0,0.5) 100%);
+  background: radial-gradient(ellipse 90% 80% at 50% 45%, transparent 55%, rgba(var(--shadow), 0.5) 100%);
 }
 
 /* ============================================================================
@@ -142,6 +148,7 @@ h1, h2, h3{
 .wordmark span{ color: var(--accent); }
 .topbar-note{
   font-size: 0.8rem;
+  font-weight: 500;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--muted);
@@ -154,10 +161,10 @@ h1, h2, h3{
    ============================================================================ */
 .hero{
   position: relative;
-  padding: clamp(2rem, 4.5vh, 3.25rem) 0 clamp(3.5rem, 8vh, 6rem);
+  padding: clamp(2rem, 4.5svh, 3.25rem) 0 clamp(3.5rem, 8svh, 6rem);
   background:
-    radial-gradient(ellipse 70% 50% at 15% 0%, rgba(232, 163, 61, 0.10), transparent 70%),
-    radial-gradient(ellipse 60% 60% at 90% 20%, rgba(232, 163, 61, 0.05), transparent 70%);
+    radial-gradient(ellipse 70% 50% at 15% 0%, rgba(232, 163, 61, 0.1) 0%, rgba(232, 163, 61, 0.082) 13%, rgba(232, 163, 61, 0.061) 25%, rgba(232, 163, 61, 0.04) 36%, rgba(232, 163, 61, 0.021) 47%, rgba(232, 163, 61, 0.007) 57%, rgba(232, 163, 61, 0.002) 64%, rgba(232, 163, 61, 0) 70%),
+    radial-gradient(ellipse 60% 60% at 90% 20%, rgba(232, 163, 61, 0.05) 0%, rgba(232, 163, 61, 0.041) 13%, rgba(232, 163, 61, 0.03) 25%, rgba(232, 163, 61, 0.02) 36%, rgba(232, 163, 61, 0.011) 47%, rgba(232, 163, 61, 0.004) 57%, rgba(232, 163, 61, 0.001) 64%, rgba(232, 163, 61, 0) 70%);
 }
 .hero-grid{
   display: grid;
@@ -261,15 +268,14 @@ h1 em{
   font-family: var(--font-body);
   font-size: 1rem;
   color: var(--text);
-  background: rgba(10, 10, 10, 0.6);
+  background: rgba(11, 10, 8, 0.6);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 0.8rem 0.95rem;
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
-.field input::placeholder{ color: rgba(154, 148, 138, 0.6); }
+.field input::placeholder{ color: rgba(163, 156, 144, 0.78); }
 .field input:focus{
-  outline: none;
   border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(232, 163, 61, 0.15);
 }
@@ -284,6 +290,7 @@ h1 em{
 .reassure{
   margin-top: 0.9rem;
   font-size: 0.82rem;
+  font-weight: 500;
   color: var(--muted);
   text-align: center;
 }
@@ -318,6 +325,7 @@ h1 em{
   padding-top: 0.8rem;
   border-top: 1px solid var(--line);
   font-size: 0.85rem;
+  font-weight: 500;
   color: var(--muted);
 }
 .form-status.ok .ok-next b{ color: var(--accent); font-weight: 600; }
@@ -356,7 +364,7 @@ h1 em{
   border-radius: 3px 7px 7px 3px;
   transform: rotateY(-13deg) rotateX(1.5deg);
   box-shadow:
-    26px 34px 70px rgba(0, 0, 0, 0.7),
+    26px 34px 70px rgba(var(--shadow), 0.7),
     0 0 0 1px rgba(245, 242, 235, 0.08);
   transition: transform 0.5s ease;
 }
@@ -372,9 +380,9 @@ h1 em{
   width: 24px;
   border-radius: 3px 0 0 3px;
   background: linear-gradient(90deg,
-    rgba(0,0,0,0.55) 0%,
+    rgba(var(--shadow), 0.55) 0%,
     rgba(255,255,255,0.06) 42%,
-    rgba(0,0,0,0.30) 100%);
+    rgba(var(--shadow), 0.30) 100%);
   pointer-events: none;
 }
 /* Stacked page edges on the open side */
@@ -392,6 +400,7 @@ h1 em{
 .book-caption{
   text-align: center;
   font-size: 0.85rem;
+  font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
@@ -401,7 +410,7 @@ h1 em{
 /* ============================================================================
    7. CONTENT SECTIONS
    ============================================================================ */
-section{ position: relative; padding: clamp(4rem, 9vh, 7rem) 0; }
+section{ position: relative; padding: clamp(4rem, 9svh, 7rem) 0; }
 .divider{ border: none; border-top: 1px solid var(--line); }
 
 .section-title{
@@ -428,21 +437,21 @@ section{ position: relative; padding: clamp(4rem, 9vh, 7rem) 0; }
   line-height: 1.25;
   letter-spacing: -0.02em;
   border-left: 2px solid var(--accent);
-  padding-left: clamp(1.1rem, 2.5vw, 1.75rem);
+  padding-left: clamp(1.6rem, 2.8vw, 2.1rem);
   color: var(--text);
 }
+/* Opening mark hangs in the margin so the words stay on one edge */
+.pullquote::before{ content: "\201C"; position: absolute; transform: translateX(-100%); color: var(--accent); }
 .pullquote span{ display: block; margin-top: 1rem; font-family: var(--font-body); font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
 
 /* What's inside — the nine chapters */
-/* Separate bordered cards rather than one connected grid: with nine chapters
-   an auto-fit grid leaves empty cells on the last row at most widths, and a
-   shared background makes those gaps look like broken tiles. */
 .chapters{
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(16.5rem, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 1rem;
   margin-top: 3rem;
 }
+@media (max-width: 860px){ .chapters{ grid-template-columns: 1fr; } }
 .chapter{
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -492,7 +501,7 @@ section{ position: relative; padding: clamp(4rem, 9vh, 7rem) 0; }
 /* Closing opt-in */
 .close{
   background:
-    radial-gradient(ellipse 60% 70% at 50% 100%, rgba(232, 163, 61, 0.10), transparent 70%);
+    radial-gradient(ellipse 60% 70% at 50% 100%, rgba(232, 163, 61, 0.1) 0%, rgba(232, 163, 61, 0.082) 13%, rgba(232, 163, 61, 0.061) 25%, rgba(232, 163, 61, 0.04) 36%, rgba(232, 163, 61, 0.021) 47%, rgba(232, 163, 61, 0.007) 57%, rgba(232, 163, 61, 0.002) 64%, rgba(232, 163, 61, 0) 70%);
   text-align: center;
 }
 .close .section-title{ max-width: 26ch; margin-inline: auto; }
@@ -513,6 +522,8 @@ footer .wrap{
 }
 footer p{ font-size: 0.85rem; color: var(--muted); }
 </style>
+</head>
+<body>
 
 <div class="vignette" aria-hidden="true"></div>
 
@@ -626,7 +637,7 @@ footer p{ font-size: 0.85rem; color: var(--muted); }
         </p>
       </div>
       <div class="pullquote">
-        No one walks out of a great film talking about the cuts. They talk about how it made them feel. That is the whole job.
+        No one walks out of a great film talking about the cuts. They talk about how it made them feel. That is the whole job.&rdquo;
         <span>From chapter one</span>
       </div>
     </div>
@@ -692,7 +703,7 @@ footer p{ font-size: 0.85rem; color: var(--muted); }
       <div class="chapter">
         <div class="chapter-num">09</div>
         <h3>Train your eye and your ear</h3>
-        <p>You are building taste, and taste is what compounds. Ends with the rule "steal structure, not effects."</p>
+        <p>You are building taste, and taste is what compounds. Ends with the rule &ldquo;steal structure, not effects.&rdquo;</p>
       </div>
     </div>
   </div>
@@ -761,7 +772,7 @@ footer p{ font-size: 0.85rem; color: var(--muted); }
         </p>
       </div>
       <div class="pullquote">
-        Nobody sat me down and explained that restraint was a skill rather than laziness.
+        Nobody sat me down and explained that restraint was a skill rather than laziness.&rdquo;
         <span>Why this guide exists</span>
       </div>
     </div>
@@ -960,3 +971,5 @@ footer p{ font-size: 0.85rem; color: var(--muted); }
   });
 })();
 </script>
+</body>
+</html>

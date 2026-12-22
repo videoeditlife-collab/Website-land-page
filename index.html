@@ -3,62 +3,31 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>John Bobby Creative, stories you hear before you see</title>
-<meta name="description" content="John Bobby Creative — long form video editor. Every cut starts with sound and story so your audience stays to the end and feels it.">
+<title>John Bobby Creative | Long form video editor</title>
+<meta name="description" content="John Bobby is a long form video editor. Story first editing for creators and brands, with sound leading every cut.">
+<link rel="canonical" href="https://www.jbobby.com/">
+<meta name="theme-color" content="#0B0A08">
 
-<!-- Open Graph: how the link looks when shared on social and messaging apps.
-     Update og:url to your real domain, and add an og:image (1200x630) when
-     you have one. -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="John Bobby Creative, stories you hear before you see">
-<meta property="og:description" content="Long form video editor specialising in audio based storytelling. Full edits, retainers, editing feedback, and consulting for editors.">
+<meta property="og:title" content="John Bobby Creative | Long form video editor">
+<meta property="og:description" content="Story first editing for creators and brands. Watch an edit or book a call.">
 <meta property="og:url" content="https://www.jbobby.com/">
 <meta property="og:site_name" content="John Bobby Creative">
-<!-- <meta property="og:image" content="https://johnbobbyedits.com/preview.jpg"> -->
-<link rel="icon" href="assets/logo.png" type="image/png">
+<meta property="og:image" content="https://www.jbobby.com/assets/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="JB logo beside the words Story first editing for creators and brands">
+<meta name="twitter:card" content="summary_large_image">
 
-<!-- ============================================================================
-     PLACEHOLDERS: REPLACE THESE BEFORE YOU LAUNCH
-     ============================================================================
-     Example values are already filled in everywhere, so the site works out
-     of the box. Swap them for your own with find and replace. Each line
-     below shows what is in the file right now.
-
-     LINKS (used in the nav, hero, service cards, contact, and footer)
-       Calendly   https://calendly.com/johnbobbyedits/intro-call   your booking link
-       Instagram  https://www.instagram.com/johnbobbyedits         your profile
-       YouTube    https://www.youtube.com/@johnbobbyedits          your channel
-       Email      john@jbobby.com                         your email
-
-     VIDEO EMBEDS
-       The showreel and the three work videos show a clean "coming soon"
-       card for now. To drop in a real video, find the matching
-       data-embed="" attribute (search for data-embed) and paste a full
-       embed URL between the quotes, for example:
-         data-embed="https://www.youtube.com/embed/VIDEO_ID"
-         data-embed="https://player.vimeo.com/video/VIDEO_ID"
-       The card is then replaced by the video automatically.
-
-     COPY (example text you can edit: search for the phrase to find it)
-       Price         "Retainers from $1,200/month."
-       About         the paragraph in the About section
-
-     IMAGE
-       About portrait shows a styled frame for now. To use a real photo,
-       search for ABOUT_IMAGE and follow the note there.
-
-     REMOVED UNTIL REAL ONES EXIST
-       The stats row, the result line under each work card, and the
-       testimonials held example values, so they were taken out rather
-       than published as real. Add them back with genuine numbers and quotes.
-     ============================================================================ -->
+<link rel="icon" href="assets/icon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
 
 <!-- Google Fonts: Space Grotesk for headings, Inter for body -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
-<!-- Adds a "js" class immediately so JS-only elements (preloader, cursor)
+<!-- Adds a "js" class immediately so JS-only elements (the cursor)
      never appear when JavaScript is disabled -->
 <script>document.documentElement.classList.add('js');</script>
 
@@ -67,9 +36,13 @@
    1. DESIGN TOKENS AND RESET
    ============================================================================ */
 :root{
-  --bg: #0A0A0A;
+  --bg: #0B0A08;
+  --surface: #13110D;
+  --on-accent: #0B0A08;
+  --accent-hover: #F0B355;
+  --shadow: 6, 4, 1;                       /* warm black, matches the page hue */
   --text: #F5F2EB;
-  --muted: #9A948A;
+  --muted: #A39C90;
   --accent: #E8A33D;
   --line: rgba(245, 242, 235, 0.12);      /* thin 1px dividers */
   --radius: 8px;                           /* max corner rounding */
@@ -96,7 +69,7 @@ body{
   font-size: 1.0625rem;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 img, iframe, canvas{ max-width: 100%; display: block; }
@@ -104,13 +77,19 @@ a{ color: inherit; text-decoration: none; }
 ul{ list-style: none; }
 button{ font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
 
-::selection{ background: var(--accent); color: #0A0A0A; }
+::selection{ background: var(--accent); color: var(--on-accent); }
+
+/* Keyboard users always see where they are */
+:focus-visible{ outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+.btn:focus-visible{ outline-color: var(--text); border-radius: var(--radius); }
+input:focus-visible, select:focus-visible, textarea:focus-visible{ outline-offset: 2px; border-radius: var(--radius); }
 
 h1, h2, h3, .display{
   font-family: var(--font-display);
   font-weight: 600;
   line-height: 1.05;
   letter-spacing: -0.02em;
+  text-wrap: balance;
 }
 
 /* ============================================================================
@@ -120,25 +99,18 @@ h1, h2, h3, .display{
   width: min(1240px, 100% - 3rem);
   margin-inline: auto;
 }
-section{ position: relative; padding: clamp(5rem, 11vh, 9rem) 0; }
+section{ position: relative; padding: clamp(5rem, 11svh, 9rem) 0; }
 .divider{ border: none; border-top: 1px solid var(--line); }
 
 /* Small overline label above each section heading */
 .label{
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
+  display: block;
   font-size: 0.8rem;
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--muted);
   margin-bottom: 1.5rem;
-}
-.label::before{
-  content: "";
-  width: 22px; height: 1px;
-  background: var(--accent);
 }
 
 .section-title{
@@ -154,8 +126,9 @@ section{ position: relative; padding: clamp(5rem, 11vh, 9rem) 0; }
 /* Buttons and text links */
 .btn{
   display: inline-block;
+  white-space: nowrap;
   background: var(--accent);
-  color: #0A0A0A;
+  color: var(--on-accent);
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 1rem;
@@ -166,7 +139,7 @@ section{ position: relative; padding: clamp(5rem, 11vh, 9rem) 0; }
 .btn:hover{
   transform: translateY(-2px);
   box-shadow: 0 10px 34px rgba(232, 163, 61, 0.28);
-  background: #f0b355;
+  background: var(--accent-hover);
 }
 .link-underline{
   position: relative;
@@ -198,8 +171,8 @@ section{ position: relative; padding: clamp(5rem, 11vh, 9rem) 0; }
   position: fixed;
   inset: 0;
   pointer-events: none;
-  z-index: 9989;
-  background: radial-gradient(ellipse 90% 80% at 50% 45%, transparent 55%, rgba(0,0,0,0.5) 100%);
+  z-index: 200;
+  background: radial-gradient(ellipse 90% 80% at 50% 45%, transparent 55%, rgba(var(--shadow), 0.5) 100%);
 }
 
 /* ============================================================================
@@ -225,39 +198,6 @@ section{ position: relative; padding: clamp(5rem, 11vh, 9rem) 0; }
 }
 
 /* ============================================================================
-   5. PRELOADER
-   ============================================================================ */
-.preloader{ display: none; }
-.js .preloader{
-  display: flex;
-  position: fixed;
-  inset: 0;
-  z-index: 10000;
-  background: var(--bg);
-  align-items: flex-end;
-  justify-content: space-between;
-  padding: 2rem 2.4rem;
-}
-.preloader-brand{
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 0.95rem;
-  letter-spacing: 0.06em;
-  color: var(--muted);
-}
-.preloader-count{
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(3rem, 9vw, 7rem);
-  line-height: 1;
-  color: var(--text);
-}
-.preloader-count em{ font-style: normal; color: var(--accent); }
-@media (prefers-reduced-motion: reduce){
-  .preloader{ display: none !important; }
-}
-
-/* ============================================================================
    6. NAVIGATION
    ============================================================================ */
 .nav{
@@ -271,7 +211,7 @@ section{ position: relative; padding: clamp(5rem, 11vh, 9rem) 0; }
   border-bottom: 1px solid transparent;
 }
 .nav.scrolled{
-  background: rgba(10, 10, 10, 0.72);
+  background: rgba(11, 10, 8, 0.72);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom-color: var(--line);
@@ -302,12 +242,16 @@ section{ position: relative; padding: clamp(5rem, 11vh, 9rem) 0; }
 .nav-links a:not(.btn):hover{ color: var(--text); }
 .nav-links .btn{ padding: 0.6rem 1.3rem; font-size: 0.92rem; }
 
+/* The open menu covers the page, so the bar holding its close button goes above it */
+.menu-open .nav{ z-index: 320; background: none; border-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+
 /* Hamburger, shown on mobile only */
 .menu-btn{
   display: none;
   flex-direction: column;
   gap: 6px;
-  padding: 10px 4px;
+  padding: 14px 9px;
+  margin-right: -9px;
   z-index: 320;
 }
 .menu-btn span{
@@ -324,11 +268,11 @@ section{ position: relative; padding: clamp(5rem, 11vh, 9rem) 0; }
   position: fixed;
   inset: 0;
   z-index: 310;
-  background: rgba(10, 10, 10, 0.97);
+  background: var(--bg);
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 0 2rem;
+  padding: 0 1.5rem;
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.4s ease, visibility 0.4s ease;
@@ -386,8 +330,8 @@ section{ position: relative; padding: clamp(5rem, 11vh, 9rem) 0; }
   /* Warm gradient glow sits behind the WebGL canvas. If WebGL fails or
      reduced motion is on, this is the fallback hero background. */
   background:
-    radial-gradient(ellipse 70% 45% at 50% 72%, rgba(232, 163, 61, 0.13), transparent 70%),
-    radial-gradient(ellipse 55% 40% at 50% 55%, rgba(245, 242, 235, 0.05), transparent 70%);
+    radial-gradient(ellipse 70% 45% at 50% 72%, rgba(232, 163, 61, 0.13) 0%, rgba(232, 163, 61, 0.107) 13%, rgba(232, 163, 61, 0.079) 25%, rgba(232, 163, 61, 0.052) 36%, rgba(232, 163, 61, 0.027) 47%, rgba(232, 163, 61, 0.01) 57%, rgba(232, 163, 61, 0.003) 64%, rgba(232, 163, 61, 0) 70%),
+    radial-gradient(ellipse 55% 40% at 50% 55%, rgba(245, 242, 235, 0.05) 0%, rgba(245, 242, 235, 0.041) 13%, rgba(245, 242, 235, 0.03) 25%, rgba(245, 242, 235, 0.02) 36%, rgba(245, 242, 235, 0.011) 47%, rgba(245, 242, 235, 0.004) 57%, rgba(245, 242, 235, 0.001) 64%, rgba(245, 242, 235, 0) 70%);
 }
 .hero-canvas{
   position: absolute;
@@ -401,11 +345,14 @@ section{ position: relative; padding: clamp(5rem, 11vh, 9rem) 0; }
   z-index: 2;
 }
 .hero-title{
-  font-size: clamp(2.9rem, 9vw, 9.8rem);
+  font-size: clamp(2rem, 9vw, 9.8rem);
   font-weight: 600;
   letter-spacing: -0.03em;
   margin-bottom: 2rem;
   max-width: 12ch;
+}
+@media (max-width: 600px){
+  .hero-title{ font-size: 11.2vw; }
 }
 .hero-title .accent{ color: var(--accent); }
 .hero-sub{
@@ -420,40 +367,6 @@ section{ position: relative; padding: clamp(5rem, 11vh, 9rem) 0; }
   gap: 2rem;
   flex-wrap: wrap;
 }
-/* Small availability badge above the hero headline */
-.hero-badge{
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-size: 0.82rem;
-  font-weight: 500;
-  letter-spacing: 0.02em;
-  color: var(--muted);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 0.45rem 0.95rem;
-  margin-bottom: 1.8rem;
-}
-.hero-badge-dot{
-  width: 8px; height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 0 rgba(232, 163, 61, 0.55);
-}
-@media (prefers-reduced-motion: no-preference){
-  .hero-badge-dot{ animation: pulse-dot 2.2s ease-out infinite; }
-}
-@keyframes pulse-dot{
-  0%{ box-shadow: 0 0 0 0 rgba(232, 163, 61, 0.5); }
-  70%{ box-shadow: 0 0 0 8px rgba(232, 163, 61, 0); }
-  100%{ box-shadow: 0 0 0 0 rgba(232, 163, 61, 0); }
-}
-/* Micro trust line under the hero buttons */
-.hero-trust{
-  margin-top: 1.6rem;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
 .scroll-hint{
   position: absolute;
   bottom: 2rem;
@@ -466,6 +379,7 @@ section{ position: relative; padding: clamp(5rem, 11vh, 9rem) 0; }
   gap: 0.7rem;
   color: var(--muted);
   font-size: 0.75rem;
+  font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
 }
@@ -473,7 +387,7 @@ section{ position: relative; padding: clamp(5rem, 11vh, 9rem) 0; }
   content: "";
   width: 1px;
   height: 44px;
-  background: linear-gradient(var(--accent), transparent);
+  background: linear-gradient(rgba(232, 163, 61, 1) 0%, rgba(232, 163, 61, 0.82) 19%, rgba(232, 163, 61, 0.61) 36%, rgba(232, 163, 61, 0.4) 52%, rgba(232, 163, 61, 0.21) 67%, rgba(232, 163, 61, 0.075) 82%, rgba(232, 163, 61, 0.02) 92%, rgba(232, 163, 61, 0) 100%);
 }
 @media (prefers-reduced-motion: no-preference){
   .scroll-hint::after{ animation: hint-drop 2s ease-in-out infinite; }
@@ -486,49 +400,6 @@ section{ position: relative; padding: clamp(5rem, 11vh, 9rem) 0; }
 }
 
 /* ============================================================================
-   8. MARQUEE STRIP
-   ============================================================================ */
-.marquee{
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  overflow: hidden;
-  padding: 1.4rem 0;
-  background: var(--bg);
-  position: relative;
-  z-index: 2;
-}
-.marquee-track{
-  display: flex;
-  width: max-content;
-  gap: 2.6rem;
-  padding-right: 2.6rem;
-}
-@media (prefers-reduced-motion: no-preference){
-  .marquee-track{ animation: marquee-scroll 28s linear infinite; }
-}
-@keyframes marquee-scroll{
-  from{ transform: translateX(0); }
-  to{ transform: translateX(-50%); }
-}
-.marquee-track span{
-  display: inline-flex;
-  align-items: center;
-  gap: 2.6rem;
-  white-space: nowrap;
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: 1.15rem;
-  color: var(--muted);
-  text-transform: lowercase;
-}
-.marquee-track span::after{
-  content: "";
-  width: 5px; height: 5px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-/* ============================================================================
    9. VIDEO EMBED FRAMES (showreel and work cards)
    ============================================================================ */
 .embed{
@@ -537,13 +408,9 @@ section{ position: relative; padding: clamp(5rem, 11vh, 9rem) 0; }
   border: 1px solid var(--line);
   border-radius: var(--radius);
   overflow: hidden;
-  background: #101010;
-  transition: box-shadow 0.4s ease, border-color 0.4s ease;
+  background: var(--surface);
 }
-.embed:hover{
-  border-color: rgba(232, 163, 61, 0.45);
-  box-shadow: 0 0 44px rgba(232, 163, 61, 0.12);
-}
+.embed > a{ position: absolute; inset: 0; display: grid; place-items: center; color: var(--accent); }
 .embed iframe{
   position: absolute;
   inset: 0;
@@ -551,68 +418,6 @@ section{ position: relative; padding: clamp(5rem, 11vh, 9rem) 0; }
   height: 100%;
   border: 0;
 }
-/* Shown until a real embed URL is pasted into the placeholder */
-.embed-note{
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  text-align: center;
-  padding: 1.5rem;
-}
-.embed-note::before{
-  content: "";
-  width: 52px; height: 52px;
-  border-radius: 50%;
-  border: 1px solid var(--accent);
-  background:
-    linear-gradient(var(--bg), var(--bg)) padding-box,
-    conic-gradient(from 90deg, transparent, rgba(232,163,61,0.25)) border-box;
-  /* play triangle */
-  -webkit-mask: none;
-  position: relative;
-}
-.embed-note::after{
-  content: "";
-  position: absolute;
-  width: 0; height: 0;
-  border-left: 12px solid var(--accent);
-  border-top: 8px solid transparent;
-  border-bottom: 8px solid transparent;
-  transform: translate(2px, -21px);
-}
-.embed-note code{
-  font-family: var(--font-display);
-  font-size: 0.85rem;
-  color: var(--accent);
-  letter-spacing: 0.04em;
-}
-.embed-note p{
-  color: var(--muted);
-  font-size: 0.85rem;
-  max-width: 34ch;
-}
-
-/* ============================================================================
-   10. SHOWREEL
-   ============================================================================ */
-.showreel-caption{
-  margin-top: 1.1rem;
-  color: var(--muted);
-  font-size: 0.95rem;
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-}
-.showreel-caption::before{
-  content: "";
-  width: 26px; height: 1px;
-  background: var(--accent);
-}
-
 /* ============================================================================
    11. TWO DOORS (SERVICES)
    ============================================================================ */
@@ -677,6 +482,7 @@ section{ position: relative; padding: clamp(5rem, 11vh, 9rem) 0; }
 .door-price{
   color: var(--muted);
   font-size: 0.9rem;
+  font-weight: 500;
   margin-bottom: 1.6rem;
 }
 .door .link-underline{ margin-top: auto; align-self: flex-start; color: var(--accent); }
@@ -687,30 +493,18 @@ section{ position: relative; padding: clamp(5rem, 11vh, 9rem) 0; }
 /* ============================================================================
    12. SELECTED WORK
    ============================================================================ */
-.work-grid{
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-  margin-top: 3rem;
-}
 .work-card{
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background: rgba(245, 242, 235, 0.02);
   overflow: hidden;
-  transform-style: preserve-3d;
-  will-change: transform;
-  transition: box-shadow 0.35s ease;
-}
-.work-card:hover{
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(232, 163, 61, 0.07);
+  margin-top: 3rem;
 }
 .work-card .embed{
   border: none;
   border-bottom: 1px solid var(--line);
   border-radius: 0;
 }
-.work-card .embed:hover{ box-shadow: none; }
 .work-body{ padding: 1.5rem; }
 .work-body h3{
   font-size: 1.25rem;
@@ -718,78 +512,12 @@ section{ position: relative; padding: clamp(5rem, 11vh, 9rem) 0; }
 }
 .work-what{
   color: var(--muted);
-  font-size: 0.93rem;
-  margin-bottom: 0.9rem;
+  font-size: 0.95rem;
 }
-.work-result{
-  font-size: 0.93rem;
-  color: var(--text);
-  display: flex;
-  gap: 0.6rem;
-  align-items: baseline;
-}
-.work-result strong{
-  color: var(--accent);
-  font-weight: 600;
-  font-family: var(--font-display);
-  font-size: 0.8rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-@media (max-width: 1020px){
-  .work-grid{ grid-template-columns: 1fr; max-width: 640px; }
-}
-.work-grid--single{ grid-template-columns: 1fr; max-width: 960px; }
-
-/* ============================================================================
-   13. STATS ROW
-   ============================================================================ */
-.stats{
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-.stat{
-  padding: 3rem 1.5rem;
-  text-align: center;
-}
-.stat + .stat{ border-left: 1px solid var(--line); }
-.stat-num{
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(2.4rem, 5.5vw, 4.4rem);
-  line-height: 1;
-  color: var(--text);
-}
-.stat-num em{ font-style: normal; color: var(--accent); }
-.stat-label{
-  display: block;
-  margin-top: 0.8rem;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-@media (max-width: 700px){
-  .stats{ grid-template-columns: 1fr; }
-  .stat + .stat{ border-left: none; border-top: 1px solid var(--line); }
-  .stat{ padding: 2.2rem 1rem; }
-}
-
 /* ============================================================================
    14. PROCESS
    ============================================================================ */
 .process-wrap{ position: relative; }
-.shape-canvas{
-  position: absolute;
-  right: -4%;
-  top: 50%;
-  transform: translateY(-50%);
-  width: min(560px, 60vw);
-  height: min(560px, 60vw);
-  z-index: 0;
-  opacity: 0.6;
-  pointer-events: none;
-}
 .steps{
   position: relative;
   z-index: 1;
@@ -836,23 +564,17 @@ section{ position: relative; padding: clamp(5rem, 11vh, 9rem) 0; }
   border: 1px solid var(--line);
   border-radius: var(--radius);
   background:
-    radial-gradient(ellipse 80% 60% at 50% 100%, rgba(232, 163, 61, 0.1), transparent 70%),
-    #101010;
+    radial-gradient(ellipse 80% 60% at 50% 100%, rgba(232, 163, 61, 0.1) 0%, rgba(232, 163, 61, 0.082) 13%, rgba(232, 163, 61, 0.061) 25%, rgba(232, 163, 61, 0.04) 36%, rgba(232, 163, 61, 0.021) 47%, rgba(232, 163, 61, 0.007) 57%, rgba(232, 163, 61, 0.002) 64%, rgba(232, 163, 61, 0) 70%),
+    var(--surface);
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
   padding: 1.5rem;
 }
-.about-photo code{
-  font-family: var(--font-display);
-  color: var(--accent);
-  font-size: 0.9rem;
-  letter-spacing: 0.04em;
-}
 .about-grid > *{ min-width: 0; }
 img.about-photo{ width: 100%; height: auto; padding: 0; }
-.about-text p{ color: var(--muted); margin-bottom: 1.4rem; }
+.about-text p:not(.pull-line){ color: var(--muted); margin-bottom: 1.4rem; }
 .pull-line{
   font-family: var(--font-display);
   font-weight: 600;
@@ -869,51 +591,6 @@ img.about-photo{ width: 100%; height: auto; padding: 0; }
 }
 
 /* ============================================================================
-   16. TESTIMONIALS
-   ============================================================================ */
-.quotes{
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1.5rem;
-  margin-top: 3rem;
-}
-.quote{
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: clamp(1.8rem, 3vw, 2.8rem);
-  background: rgba(245, 242, 235, 0.02);
-  display: flex;
-  flex-direction: column;
-}
-.quote-mark{
-  font-family: var(--font-display);
-  font-size: 3.6rem;
-  line-height: 1;
-  color: var(--accent);
-  margin-bottom: 1rem;
-}
-.quote blockquote{
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(1.15rem, 1.8vw, 1.45rem);
-  line-height: 1.4;
-  margin-bottom: 1.8rem;
-}
-.quote figcaption{
-  margin-top: auto;
-  font-size: 0.9rem;
-  color: var(--muted);
-}
-.quote figcaption strong{
-  display: block;
-  color: var(--text);
-  font-weight: 600;
-}
-@media (max-width: 860px){
-  .quotes{ grid-template-columns: 1fr; }
-}
-
-/* ============================================================================
    17. CONTACT
    ============================================================================ */
 .contact{
@@ -922,7 +599,7 @@ img.about-photo{ width: 100%; height: auto; padding: 0; }
   align-items: center;
   text-align: center;
   background:
-    radial-gradient(ellipse 60% 45% at 50% 60%, rgba(232, 163, 61, 0.14), transparent 70%);
+    radial-gradient(ellipse 60% 45% at 50% 60%, rgba(232, 163, 61, 0.14) 0%, rgba(232, 163, 61, 0.115) 13%, rgba(232, 163, 61, 0.085) 25%, rgba(232, 163, 61, 0.056) 36%, rgba(232, 163, 61, 0.029) 47%, rgba(232, 163, 61, 0.011) 57%, rgba(232, 163, 61, 0.003) 64%, rgba(232, 163, 61, 0) 70%);
 }
 .contact-title{
   font-size: clamp(2.6rem, 8vw, 7.6rem);
@@ -931,14 +608,6 @@ img.about-photo{ width: 100%; height: auto; padding: 0; }
   margin: 0 auto 2.6rem;
 }
 .contact-title .accent{ color: var(--accent); }
-.contact-actions{
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 2rem;
-  flex-wrap: wrap;
-  margin-bottom: 2.2rem;
-}
 .contact-lead{
   color: var(--muted);
   font-size: clamp(1rem, 1.4vw, 1.15rem);
@@ -983,7 +652,7 @@ img.about-photo{ width: 100%; height: auto; padding: 0; }
   font-family: var(--font-body);
   font-size: 1rem;
   color: var(--text);
-  background: rgba(10, 10, 10, 0.6);
+  background: rgba(11, 10, 8, 0.6);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 0.8rem 0.95rem;
@@ -991,11 +660,10 @@ img.about-photo{ width: 100%; height: auto; padding: 0; }
 }
 .field textarea{ resize: vertical; min-height: 110px; }
 .field input::placeholder,
-.field textarea::placeholder{ color: rgba(154, 148, 138, 0.6); }
+.field textarea::placeholder{ color: rgba(163, 156, 144, 0.78); }
 .field input:focus,
 .field select:focus,
 .field textarea:focus{
-  outline: none;
   border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(232, 163, 61, 0.15);
 }
@@ -1024,13 +692,6 @@ img.about-photo{ width: 100%; height: auto; padding: 0; }
 }
 .form-status.ok{ color: var(--accent); font-size: 1.05rem; }
 .form-status.err{ color: #e88a4d; }
-.contact-alt{
-  color: var(--muted);
-  font-size: 0.95rem;
-  margin-bottom: 1.4rem;
-}
-.contact-alt a{ color: var(--accent); }
-
 /* ============================================================================
    18. FOOTER
    ============================================================================ */
@@ -1046,6 +707,7 @@ img.about-photo{ width: 100%; height: auto; padding: 0; }
   flex-wrap: wrap;
   color: var(--muted);
   font-size: 0.88rem;
+  font-weight: 500;
 }
 .footer-links{ display: flex; gap: 1.6rem; }
 .footer-links a:hover{ color: var(--text); }
@@ -1062,16 +724,9 @@ img.about-photo{ width: 100%; height: auto; padding: 0; }
   border-top: 1px solid var(--line);
   padding-top: 1.6rem;
 }
-.benefit-num{
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 0.9rem;
-  color: var(--accent);
-  letter-spacing: 0.1em;
-}
 .benefit h3{
   font-size: 1.35rem;
-  margin: 0.9rem 0 0.7rem;
+  margin-bottom: 0.7rem;
 }
 .benefit p{ color: var(--muted); font-size: 0.96rem; }
 @media (max-width: 860px){
@@ -1085,7 +740,7 @@ img.about-photo{ width: 100%; height: auto; padding: 0; }
   position: fixed;
   left: 0; right: 0; bottom: 0;
   z-index: 280;
-  background: rgba(10, 10, 10, 0.82);
+  background: rgba(11, 10, 8, 0.82);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-top: 1px solid var(--line);
@@ -1121,10 +776,8 @@ img.about-photo{ width: 100%; height: auto; padding: 0; }
     animation: none !important;
     transition: none !important;
   }
-  .hero-canvas, .shape-canvas{ display: none !important; }
+  .hero-canvas{ display: none !important; }
 }
-/* Hide Netlify auto-injected badge */
-[data-netlify-deploy-id], .netlify-badge, #netlify-badge { display: none !important; }
 </style>
 </head>
 <body>
@@ -1140,20 +793,12 @@ img.about-photo{ width: 100%; height: auto; padding: 0; }
 <div class="cursor" aria-hidden="true"></div>
 
 <!-- ==========================================================================
-     PRELOADER: brand in the corner, count to 100, wipe into the hero
-     ========================================================================== -->
-<div class="preloader" aria-hidden="true">
-  <div class="preloader-brand">John Bobby Creative</div>
-  <div class="preloader-count"><span id="preloader-num">0</span><em>%</em></div>
-</div>
-
-<!-- ==========================================================================
      NAVIGATION
      ========================================================================== -->
 <header class="nav" id="nav">
   <div class="wrap nav-inner">
     <a href="#top" class="wordmark" aria-label="John Bobby Creative">
-      <img src="assets/logo.png" alt="JB logo" style="height:40px;width:auto;display:block;">
+      <img src="assets/logo-mark.png" alt="" width="263" height="160" style="height:34px;width:auto;">
     </a>
     <nav class="nav-links" aria-label="Main">
       <a href="#work">Work</a>
@@ -1193,23 +838,34 @@ img.about-photo{ width: 100%; height: auto; padding: 0; }
         <span class="line"><span class="line-inner">Stories you <em class="accent" style="font-style:normal">hear</em></span></span>
         <span class="line"><span class="line-inner">before you see.</span></span>
       </h1>
+      <p class="hero-sub" data-reveal>Story first editing for creators and brands. I'm John Bobby, and I cut long form video.</p>
       <div class="hero-cta" data-reveal>
         <a href="https://calendly.com/jbobbycreative/intro-call" class="btn" target="_blank" rel="noopener">Book a call</a>
+        <a href="#work" class="link-underline">Watch an edit</a>
       </div>
     </div>
     <div class="scroll-hint" aria-hidden="true">Scroll</div>
   </section>
 
   <!-- ========================================================================
-       MARQUEE: skills strip, duplicated once for a seamless loop
+       SELECTED WORK
        ======================================================================== -->
-  <div class="marquee" aria-label="Skills">
-    <div class="marquee-track">
-      <span>storytelling</span><span>sound design</span><span>story structure</span><span>pacing</span><span>music selection</span><span>long form editing</span><span>color</span><span>retention</span>
-      <span aria-hidden="true">storytelling</span><span aria-hidden="true">sound design</span><span aria-hidden="true">story structure</span><span aria-hidden="true">pacing</span><span aria-hidden="true">music selection</span><span aria-hidden="true">long form editing</span><span aria-hidden="true">color</span><span aria-hidden="true">retention</span>
-    </div>
-  </div>
+  <section id="work">
+    <div class="wrap">
+      <div class="label" data-reveal>Work</div>
+      <h2 class="section-title reveal-lines">A recent edit.</h2>
 
+      <article class="work-card" data-reveal>
+          <div class="embed" data-embed="https://www.youtube-nocookie.com/embed/9JXHfl-8irM?rel=0&amp;modestbranding=1&amp;playsinline=1" data-embed-title="Meaty Loafy">
+            <a href="https://youtu.be/9JXHfl-8irM" target="_blank" rel="noopener">Watch Meaty Loafy on YouTube</a>
+          </div>
+          <div class="work-body">
+            <h3>Meaty Loafy</h3>
+            <p class="work-what">Sample edit, 7.5 minutes long.</p>
+          </div>
+        </article>
+    </div>
+  </section>
 
   <!-- ========================================================================
        WHY IT WORKS: three outcome-focused benefits, landing page style
@@ -1218,17 +874,14 @@ img.about-photo{ width: 100%; height: auto; padding: 0; }
     <div class="wrap">
       <div class="benefits">
         <div class="benefit" data-reveal>
-          <span class="benefit-num">01</span>
           <h3>Retention you can feel</h3>
           <p>Edits built on story and pace, so viewers stay to the end and actually feel the payoff.</p>
         </div>
         <div class="benefit" data-reveal>
-          <span class="benefit-num">02</span>
           <h3>Sound that makes people feel</h3>
           <p>Music, silence, and sound design drive the emotion, so the work lands and holds attention.</p>
         </div>
         <div class="benefit" data-reveal>
-          <span class="benefit-num">03</span>
           <h3>One editor, start to finish</h3>
           <p>You send the footage and the goal. I handle the story, the sound, and the cut. No team, no handoffs.</p>
         </div>
@@ -1297,36 +950,10 @@ img.about-photo{ width: 100%; height: auto; padding: 0; }
   </section>
 
   <!-- ========================================================================
-       SELECTED WORK
-       ======================================================================== -->
-  <section id="work">
-    <div class="wrap">
-      <div class="label" data-reveal>Work</div>
-      <h2 class="section-title reveal-lines">A recent edit.</h2>
-
-      <div class="work-grid work-grid--single">
-        <article class="work-card" data-reveal>
-          <div class="embed" data-embed="https://www.youtube-nocookie.com/embed/W_z5QJ-f7ZY?rel=0&amp;modestbranding=1&amp;playsinline=1" data-embed-title="Meaty Loafy">
-            <div class="embed-note">
-              <code>Loading video</code>
-            </div>
-          </div>
-          <div class="work-body">
-            <h3>Meaty Loafy</h3>
-            <p class="work-what">Sample edit · 7.5 minute long form video.</p>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-
-  <!-- ========================================================================
-       PROCESS: three steps, with a slow wireframe shape floating behind
+       PROCESS: three steps
        ======================================================================== -->
   <section id="process">
     <div class="wrap process-wrap">
-      <canvas class="shape-canvas" id="shape-canvas" aria-hidden="true"></canvas>
       <div class="label" data-reveal>Process</div>
       <h2 class="section-title reveal-lines">How it works.</h2>
 
@@ -1355,11 +982,10 @@ img.about-photo{ width: 100%; height: auto; padding: 0; }
        ======================================================================== -->
   <section id="about">
     <div class="wrap">
-      <div class="label" data-reveal>About</div>
-
       <div class="about-grid">
-        <img class="about-photo" src="assets/john-bobby.jpg" alt="John Bobby, video editor" style="object-fit:cover;border-radius:4px;" data-reveal>
+        <img class="about-photo" src="assets/john-bobby.jpg" alt="John Bobby, video editor" width="800" height="1067" loading="lazy" style="object-fit:cover;" data-reveal>
         <div class="about-text" data-reveal>
+          <h2 class="label">About</h2>
           <p>I edit long form video. Every cut starts with sound, because that is where people actually feel the story. I work with creators who want their audience to stay till the end and remember what it felt like.</p>
           <p class="pull-line">Most editors start with visuals. I start with <em>what you hear.</em></p>
         </div>
@@ -1377,7 +1003,7 @@ img.about-photo{ width: 100%; height: auto; padding: 0; }
         <span class="line"><span class="line-inner">Let's make something</span></span>
         <span class="line"><span class="line-inner">people <span class="accent">feel.</span></span></span>
       </h2>
-      <p class="contact-lead" data-reveal>Tell me about your project below. I will get back to you within a day.</p>
+      <p class="contact-lead" data-reveal>Tell me what you're working on and I'll reply by email.</p>
 
       <!-- ------------------------------------------------------------------
            CONTACT FORM (Netlify Forms, no backend needed)
@@ -1426,7 +1052,7 @@ img.about-photo{ width: 100%; height: auto; padding: 0; }
 
       <div class="contact-meta" data-reveal>
         <a href="mailto:john@jbobby.com">john@jbobby.com</a>
-        <a href="https://www.instagram.com/johnbobbyedits" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.instagram.com/johnbobby_editor/" target="_blank" rel="noopener">Instagram</a>
       </div>
     </div>
   </section>
@@ -1441,8 +1067,8 @@ img.about-photo{ width: 100%; height: auto; padding: 0; }
     <span>John Bobby Creative &copy; <span id="year">2026</span></span>
     <div class="footer-links">
       <a href="https://guide.jbobby.com/">Free guide</a>
-      <a href="https://www.instagram.com/johnbobbyedits" target="_blank" rel="noopener">Instagram</a>
-      <a href="https://www.youtube.com/@johnbobbyedits" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.instagram.com/johnbobby_editor/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.youtube.com/@editor_jbobby" target="_blank" rel="noopener">YouTube</a>
     </div>
   </div>
 </footer>
@@ -1452,7 +1078,7 @@ img.about-photo{ width: 100%; height: auto; padding: 0; }
      Slides up after the visitor scrolls past the hero, and tucks away
      again over the contact section so it never covers the main CTA.
      ========================================================================== -->
-<div class="sticky-cta" id="sticky-cta" aria-hidden="true">
+<div class="sticky-cta" id="sticky-cta" inert>
   <div class="wrap sticky-cta-inner">
     <span class="sticky-cta-text">Ready to make your story land?</span>
     <a href="https://calendly.com/jbobbycreative/intro-call" class="btn" target="_blank" rel="noopener">Book a call</a>
@@ -1475,16 +1101,14 @@ img.about-photo{ width: 100%; height: auto; padding: 0; }
    MAIN SCRIPT
    Sections:
      A. Setup and feature flags
-     B. Video embed placeholders
-     C. Footer year
-     D. Preloader
+     B. Video embeds
+     C. Footer year and contact form
+     D. Hero intro
      E. Smooth scrolling (Lenis)
      F. Navigation (scrolled state, mobile menu, anchor links)
      G. Custom cursor
-     H. Scroll reveals + stat count up (GSAP ScrollTrigger)
-     I. Work card 3D tilt
+     H. Scroll reveals (GSAP ScrollTrigger)
      J. Hero 3D waveform (Three.js)
-     K. Wireframe shape behind the process section (Three.js)
    Everything is wrapped in guards so a missing library or a WebGL failure
    never breaks the page or logs errors.
    ============================================================================ */
@@ -1508,10 +1132,8 @@ var ACCENT = 0xE8A33D;
 var CREAM  = 0xF5F2EB;
 
 /* --------------------------------------------------------------------------
-   B. VIDEO EMBED PLACEHOLDERS
-   When a data-embed value has been replaced with a real URL, swap the
-   placeholder card for the actual iframe. Until then the styled
-   placeholder stays, so nothing ever looks broken.
+   B. VIDEO EMBEDS
+   The markup holds a plain YouTube link; with JS on it becomes the player.
    -------------------------------------------------------------------------- */
 document.querySelectorAll("[data-embed]").forEach(function(box){
   var url = box.getAttribute("data-embed") || "";
@@ -1520,6 +1142,7 @@ document.querySelectorAll("[data-embed]").forEach(function(box){
     iframe.src = url;
     iframe.title = box.getAttribute("data-embed-title") || "Video";
     iframe.loading = "lazy";
+    iframe.referrerPolicy = "strict-origin-when-cross-origin";
     iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
     iframe.allowFullscreen = true;
     box.innerHTML = "";
@@ -1570,52 +1193,24 @@ if (contactForm && formStatus){
       if (!res.ok) throw new Error("bad status");
       contactForm.classList.add("sent");
       formStatus.className = "form-status ok";
-      formStatus.textContent = "Thanks. Your message is in, I will reply within a day.";
+      formStatus.textContent = "Thanks, your message is in. I'll reply by email.";
     })
     .catch(function(){
       formStatus.className = "form-status err";
-      formStatus.textContent = "Something went wrong. Please email john@jbobby.com.";
+      formStatus.textContent = "Your message didn't send. Please email john@jbobby.com instead.";
     });
   });
 }
 
 /* --------------------------------------------------------------------------
-   D. PRELOADER
-   Counts 0 to 100 in about 1.4 seconds, then wipes up to reveal the hero.
-   Skipped entirely for reduced motion (CSS hides it) or if GSAP failed.
+   D. HERO INTROThe hero starts hidden only once GSAP is confirmed working, so a script
+   failure can never leave the page blank.
    -------------------------------------------------------------------------- */
-var preloader = document.querySelector(".preloader");
-var heroIntroPlayed = false;
-
-function playHeroIntro(){
-  if (heroIntroPlayed || !hasGSAP || reduceMotion) return;
-  heroIntroPlayed = true;
-  var tl = gsap.timeline();
-  tl.to("#hero-title .line-inner", { yPercent: 0, duration: 1.1, stagger: 0.12, ease: "power4.out" }, 0)
-    .to("#hero [data-reveal]", { opacity: 1, y: 0, duration: 0.9, stagger: 0.12, ease: "power3.out" }, 0.45)
-    .from("#nav", { opacity: 0, y: -14, duration: 0.7, ease: "power2.out" }, 0.5)
-    .from(".scroll-hint", { opacity: 0, duration: 0.7 }, 0.9);
-}
-
-if (!hasGSAP || reduceMotion){
-  if (preloader) preloader.style.display = "none";
-} else {
-  // Hide hero elements only now (with JS confirmed working), so a JS
-  // failure can never leave the page blank.
-  gsap.set("#hero-title .line-inner", { yPercent: 110 });
-  gsap.set("#hero [data-reveal]", { opacity: 0, y: 24 });
-
-  var counter = { n: 0 };
-  var numEl = document.getElementById("preloader-num");
-  gsap.timeline({ onComplete: playHeroIntro })
-    .to(counter, {
-      n: 100, duration: 1.4, ease: "power2.inOut",
-      onUpdate: function(){ if (numEl) numEl.textContent = Math.round(counter.n); }
-    })
-    .to(preloader, {
-      yPercent: -100, duration: 0.8, ease: "power4.inOut",
-      onComplete: function(){ if (preloader) preloader.style.display = "none"; }
-    }, "+=0.1");
+if (hasGSAP && !reduceMotion){
+  gsap.timeline()
+    .fromTo("#hero-title .line-inner", { yPercent: 110 }, { yPercent: 0, duration: 0.9, stagger: 0.1, ease: "power4.out" }, 0)
+    .fromTo("#hero [data-reveal]", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.7, stagger: 0.08, ease: "power3.out" }, 0.25)
+    .from(".scroll-hint", { opacity: 0, duration: 0.6 }, 0.6);
 }
 
 /* --------------------------------------------------------------------------
@@ -1649,7 +1244,9 @@ function onScrollNav(){
     var contactClose = contactEl
       ? contactEl.getBoundingClientRect().top < window.innerHeight * 0.9
       : false;
-    stickyCta.classList.toggle("visible", pastHero && !contactClose);
+    var show = pastHero && !contactClose;
+    stickyCta.classList.toggle("visible", show);
+    stickyCta.inert = !show;
   }
 }
 window.addEventListener("scroll", onScrollNav, { passive: true });
@@ -1669,6 +1266,9 @@ if (menuBtn){
     var open = document.body.classList.toggle("menu-open");
     menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
     if (lenis) open ? lenis.stop() : lenis.start();
+  });
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && document.body.classList.contains("menu-open")){ closeMenu(); menuBtn.focus(); }
   });
 }
 
@@ -1717,7 +1317,7 @@ if (cursorEl && finePointer && !reduceMotion){
 if (hasST && !reduceMotion){
 
   // Fade and rise for everything tagged data-reveal (outside the hero,
-  // which is handled by the preloader intro timeline)
+  // which is handled by the hero intro)
   document.querySelectorAll("[data-reveal]").forEach(function(el){
     if (el.closest("#hero")) return;
     gsap.fromTo(el,
@@ -1745,43 +1345,6 @@ if (hasST && !reduceMotion){
       });
   });
 
-  // Stats count up once when the row scrolls into view
-  document.querySelectorAll("[data-count]").forEach(function(el){
-    var end = parseFloat(el.getAttribute("data-count")) || 0;
-    var obj = { n: 0 };
-    gsap.to(obj, {
-      n: end, duration: 2, ease: "power2.out",
-      scrollTrigger: { trigger: el, start: "top 90%", once: true },
-      onUpdate: function(){ el.textContent = Math.round(obj.n).toLocaleString("en-US"); }
-    });
-  });
-}
-
-/* --------------------------------------------------------------------------
-   I. WORK CARD 3D TILT
-   Each card tilts toward the cursor with a soft lift, then eases back.
-   -------------------------------------------------------------------------- */
-if (finePointer && !reduceMotion){
-  document.querySelectorAll("[data-tilt]").forEach(function(card){
-    var raf = null;
-    card.addEventListener("pointermove", function(e){
-      if (raf) return;
-      raf = requestAnimationFrame(function(){
-        raf = null;
-        var r = card.getBoundingClientRect();
-        var px = (e.clientX - r.left) / r.width - 0.5;   // -0.5 .. 0.5
-        var py = (e.clientY - r.top) / r.height - 0.5;
-        card.style.transition = "transform 0.1s ease-out";
-        card.style.transform =
-          "perspective(900px) rotateX(" + (-py * 7).toFixed(2) + "deg)" +
-          " rotateY(" + (px * 9).toFixed(2) + "deg) translateY(-4px)";
-      });
-    });
-    card.addEventListener("pointerleave", function(){
-      card.style.transition = "transform 0.6s cubic-bezier(0.22, 1, 0.36, 1)";
-      card.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0)";
-    });
-  });
 }
 
 /* --------------------------------------------------------------------------
@@ -1938,9 +1501,24 @@ function initHeroScene(){
   var heroVisible = true;
   var RIPPLE_R2 = 7.5;    // squared radius of the cursor ripple
 
+  // Slow devices: drop to 1x resolution, then freeze on a still frame rather
+  // than let the wave stutter below 24 fps.
+  var slowSince = 0, lastNow = 0, avgMs = 16, lowRes = false, frozen = false;
+  function watchFrameRate(now){
+    var ms = now - lastNow;
+    lastNow = now;
+    if (ms > 250) { slowSince = now; return; }   // first frame, or back from another tab
+    avgMs += (ms - avgMs) * 0.05;
+    if (avgMs < 1000 / 24){ slowSince = now; return; }
+    if (now - slowSince < 1500) return;
+    if (!lowRes && DPR > 1){ lowRes = true; renderer.setPixelRatio(1); resize(); slowSince = now; avgMs = 16; }
+    else frozen = true;
+  }
+
   function frame(now){
     rafId = null;
     if (!running) return;
+    watchFrameRate(now);
     var time = now * 0.001;
     var p = scrollP.p;
 
@@ -1990,7 +1568,7 @@ function initHeroScene(){
     camera.lookAt(0, group.position.y * 0.5, 0);
 
     renderer.render(scene, camera);
-    rafId = requestAnimationFrame(frame);
+    if (!frozen) rafId = requestAnimationFrame(frame);
   }
 
   function updateRunning(){
@@ -2013,82 +1591,6 @@ function initHeroScene(){
   updateRunning();
 }
 initHeroScene();
-
-/* --------------------------------------------------------------------------
-   K. WIREFRAME SHAPE BEHIND THE PROCESS SECTION (THREE.JS)
-   A quiet, slowly rotating torus knot at low opacity. Pauses when
-   off screen or when the tab is hidden.
-   -------------------------------------------------------------------------- */
-function initShapeScene(){
-  if (!hasThree || reduceMotion) return;
-  var canvas = document.getElementById("shape-canvas");
-  if (!canvas) return;
-
-  var renderer;
-  try{
-    renderer = new THREE.WebGLRenderer({ canvas: canvas, alpha: true, antialias: true });
-  } catch(err){
-    canvas.style.display = "none";
-    return;
-  }
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-  renderer.setClearColor(0x000000, 0);
-
-  var scene = new THREE.Scene();
-  var camera = new THREE.PerspectiveCamera(45, 1, 0.1, 50);
-  camera.position.z = 7;
-
-  var detail = isMobile ? [90, 10] : [160, 18];
-  var mesh = new THREE.Mesh(
-    new THREE.TorusKnotGeometry(2, 0.55, detail[0], detail[1]),
-    new THREE.MeshBasicMaterial({
-      color: ACCENT, wireframe: true, transparent: true, opacity: 0.14
-    })
-  );
-  scene.add(mesh);
-
-  function resize(){
-    var w = canvas.clientWidth || 300;
-    var h = canvas.clientHeight || 300;
-    renderer.setSize(w, h, false);
-    camera.aspect = w / h;
-    camera.updateProjectionMatrix();
-  }
-  window.addEventListener("resize", resize);
-  resize();
-
-  var running = false, rafId = null, visible = false;
-
-  function frame(now){
-    rafId = null;
-    if (!running) return;
-    var time = now * 0.001;
-    mesh.rotation.x = time * 0.12;
-    mesh.rotation.y = time * 0.16;
-    mesh.position.y = Math.sin(time * 0.4) * 0.25;
-    renderer.render(scene, camera);
-    rafId = requestAnimationFrame(frame);
-  }
-
-  function updateRunning(){
-    var shouldRun = visible && !document.hidden;
-    if (shouldRun && !running){
-      running = true;
-      rafId = requestAnimationFrame(frame);
-    } else if (!shouldRun){
-      running = false;
-      if (rafId){ cancelAnimationFrame(rafId); rafId = null; }
-    }
-  }
-
-  new IntersectionObserver(function(entries){
-    visible = entries[0].isIntersecting;
-    updateRunning();
-  }, { threshold: 0 }).observe(canvas);
-
-  document.addEventListener("visibilitychange", updateRunning);
-}
-initShapeScene();
 
 })();
 </script>
