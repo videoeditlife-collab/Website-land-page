@@ -10,7 +10,7 @@
      site. Remove this line if you want the page to rank on its own. -->
 <meta name="robots" content="noindex, follow">
 
-<meta name="theme-color" content="#0B0A08">
+<meta name="theme-color" content="#F6F6F3">
 <link rel="canonical" href="https://guide.jbobby.com/">
 
 <meta property="og:type" content="website">
@@ -27,33 +27,35 @@
 <link rel="icon" href="assets/icon-48.png" type="image/png" sizes="48x48">
 <link rel="apple-touch-icon" href="assets/icon-180.png">
 
-<link rel="preload" href="assets/fonts/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/hanken-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 
 <style>
 /* The font is served from this site, so no outside company is involved */
-@font-face{ font-family: "Schibsted Grotesk"; src: url("assets/fonts/schibsted-grotesk-latin.woff2") format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face{ font-family: "Hanken Grotesk"; src: url("assets/fonts/hanken-grotesk-latin.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
 /* ============================================================================
    1. DESIGN TOKENS  (shared with index.html so the two pages feel like one brand)
    ============================================================================ */
 :root{
-  --bg: #0B0A08;
-  --surface: #13110D;
-  --on-accent: #0B0A08;
-  --accent-hover: #F0B355;
-  --shadow: 6, 4, 1;                       /* warm black, matches the page hue */
-  --text: #F5F2EB;
-  --muted: #A39C90;
-  --accent: #E8A33D;
-  --line: rgba(245, 242, 235, 0.12);
+  --bg: #F6F6F3;
+  --surface: #FFFFFF;
+  --ink: #17181A;
+  --on-accent: #17181A;
+  --accent: #E8A33D;                       /* fills: buttons, markers */
+  --accent-hover: #DD9529;
+  --accent-deep: #B26A0B;                  /* amber for large text on light */
+  --accent-text: #9A5A08;                  /* amber for small text on light */
+  --text: #17181A;
+  --muted: #5F6266;
+  --line: rgba(23, 24, 26, 0.13);
   --radius: 8px;
-  --font-display: "Schibsted Grotesk", system-ui, sans-serif;
-  --font-body: "Schibsted Grotesk", system-ui, sans-serif;
+  --font-display: "Hanken Grotesk", system-ui, sans-serif;
+  --font-body: "Hanken Grotesk", system-ui, sans-serif;
 }
 
 *, *::before, *::after{ margin:0; padding:0; box-sizing:border-box; }
 
-html{ background: var(--bg); color-scheme: dark; }
+html{ background: var(--bg); color-scheme: light; }
 
 body{
   background: var(--bg);
@@ -70,15 +72,16 @@ a{ color: inherit; text-decoration: none; }
 ul{ list-style: none; }
 button{ font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
 ::selection{ background: var(--accent); color: var(--on-accent); }
+h3{ font-weight: 600; letter-spacing: -0.01em; }
 
 /* Keyboard users always see where they are */
-:focus-visible{ outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 4px; }
+:focus-visible{ outline: 2px solid var(--accent-text); outline-offset: 4px; border-radius: 4px; }
 .btn:focus-visible{ outline-color: var(--text); border-radius: var(--radius); }
 input:focus-visible, select:focus-visible, textarea:focus-visible{ outline-offset: 2px; border-radius: var(--radius); }
 
 h1, h2, h3{
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.05;
   letter-spacing: -0.02em;
   text-wrap: balance;
@@ -89,14 +92,12 @@ h1, h2, h3{
 /* Overline label */
 .label{
   display: block;
-  font-size: 0.8rem;
+  font-size: 1rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--muted);
   margin-bottom: 1.1rem;
 }
-.label.accent{ color: var(--accent); }
+.label.accent{ color: var(--accent-text); }
 
 .btn{
   display: inline-block;
@@ -108,24 +109,9 @@ h1, h2, h3{
   font-size: 1rem;
   padding: 0.95rem 1.9rem;
   border-radius: var(--radius);
-  transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+  transition: background 0.2s ease;
 }
-.btn:hover{
-  transform: translateY(-2px);
-  box-shadow: 0 10px 34px rgba(232, 163, 61, 0.28);
-  background: var(--accent-hover);
-}
-
-/* ============================================================================
-   2. VIGNETTE  (same treatment as index.html)
-   ============================================================================ */
-.vignette{
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 9989;
-  background: radial-gradient(ellipse 90% 80% at 50% 45%, transparent 55%, rgba(var(--shadow), 0.5) 100%);
-}
+.btn:hover{ background: var(--accent-hover); }
 
 /* ============================================================================
    3. TOP BAR
@@ -143,14 +129,8 @@ h1, h2, h3{
   font-size: 1.05rem;
   letter-spacing: 0.02em;
 }
-.wordmark span{ color: var(--accent); }
-.topbar-note{
-  font-size: 0.8rem;
-  font-weight: 500;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
+.wordmark span{ color: var(--accent-deep); }
+.topbar-note{ font-size: 0.95rem; color: var(--muted); }
 
 /* ============================================================================
    4. HERO
@@ -160,9 +140,6 @@ h1, h2, h3{
 .hero{
   position: relative;
   padding: clamp(2rem, 4.5svh, 3.25rem) 0 clamp(3.5rem, 8svh, 6rem);
-  background:
-    radial-gradient(ellipse 70% 50% at 15% 0%, rgba(232, 163, 61, 0.1) 0%, rgba(232, 163, 61, 0.082) 13%, rgba(232, 163, 61, 0.061) 25%, rgba(232, 163, 61, 0.04) 36%, rgba(232, 163, 61, 0.021) 47%, rgba(232, 163, 61, 0.007) 57%, rgba(232, 163, 61, 0.002) 64%, rgba(232, 163, 61, 0) 70%),
-    radial-gradient(ellipse 60% 60% at 90% 20%, rgba(232, 163, 61, 0.05) 0%, rgba(232, 163, 61, 0.041) 13%, rgba(232, 163, 61, 0.03) 25%, rgba(232, 163, 61, 0.02) 36%, rgba(232, 163, 61, 0.011) 47%, rgba(232, 163, 61, 0.004) 57%, rgba(232, 163, 61, 0.001) 64%, rgba(232, 163, 61, 0) 70%);
 }
 .hero-grid{
   display: grid;
@@ -193,7 +170,7 @@ h1{
 }
 h1 em{
   font-style: normal;
-  color: var(--accent);
+  color: var(--accent-deep);
 }
 .subhead{
   color: var(--muted);
@@ -232,7 +209,7 @@ h1 em{
   background: var(--accent);
   border-radius: 50%;
 }
-.fascinations b{ font-weight: 600; color: #fff; }
+.fascinations b{ font-weight: 600; color: var(--text); }
 
 /* ============================================================================
    5. THE OPT-IN FORM
@@ -242,7 +219,7 @@ h1 em{
 .optin-card{
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: rgba(245, 242, 235, 0.025);
+  background: var(--surface);
   padding: clamp(1.4rem, 3vw, 2rem);
   max-width: 34rem;
 }
@@ -276,13 +253,13 @@ h1 em{
   font-family: var(--font-body);
   font-size: 1rem;
   color: var(--text);
-  background: rgba(11, 10, 8, 0.6);
+  background: var(--bg);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 0.8rem 0.95rem;
   transition: border-color 0.25s ease, box-shadow 0.25s ease;
 }
-.field input::placeholder{ color: rgba(163, 156, 144, 0.78); }
+.field input::placeholder{ color: var(--muted); }
 .field input:focus{
   border-color: var(--accent);
   box-shadow: 0 0 0 3px rgba(232, 163, 61, 0.15);
@@ -320,11 +297,11 @@ h1 em{
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 1.2rem;
-  color: var(--accent);
+  color: var(--accent-text);
   margin-bottom: 0.5rem;
 }
 .form-status.ok .ok-body{ color: var(--muted); font-size: 0.95rem; }
-.form-status.ok a{ color: var(--accent); border-bottom: 1px solid var(--accent); }
+.form-status.ok a{ color: var(--accent-text); border-bottom: 1px solid var(--accent); }
 
 /* Post-signup handoff to the main site */
 .form-status.ok .ok-next{
@@ -336,7 +313,7 @@ h1 em{
   font-weight: 500;
   color: var(--muted);
 }
-.form-status.ok .ok-next b{ color: var(--accent); font-weight: 600; }
+.form-status.ok .ok-next b{ color: var(--accent-text); font-weight: 600; }
 .form-status.ok .ok-next a,
 .form-status.ok .ok-next .stay{
   color: var(--muted);
@@ -347,7 +324,8 @@ h1 em{
 }
 .form-status.ok .ok-next a:hover,
 .form-status.ok .ok-next .stay:hover{ color: var(--text); border-bottom-color: var(--muted); }
-.form-status.err{ color: #e88a4d; }
+.form-status.err{ color: #A83A16; }
+.close .form-status.err{ color: #F0A077; }
 .form-status.working{ color: var(--muted); }
 
 /* ============================================================================
@@ -375,8 +353,7 @@ h1 em{
   border-radius: 3px 7px 7px 3px;
   transform: rotateY(-13deg) rotateX(1.5deg);
   box-shadow:
-    26px 34px 70px rgba(var(--shadow), 0.7),
-    0 0 0 1px rgba(245, 242, 235, 0.08);
+    22px 28px 50px rgba(23, 24, 26, 0.26);
   transition: transform 0.5s ease;
 }
 @media (prefers-reduced-motion: no-preference){
@@ -391,9 +368,9 @@ h1 em{
   width: 24px;
   border-radius: 3px 0 0 3px;
   background: linear-gradient(90deg,
-    rgba(var(--shadow), 0.55) 0%,
+    rgba(6, 4, 1, 0.55) 0%,
     rgba(255,255,255,0.06) 42%,
-    rgba(var(--shadow), 0.30) 100%);
+    rgba(6, 4, 1, 0.3) 100%);
   pointer-events: none;
 }
 /* Stacked page edges on the open side */
@@ -412,8 +389,6 @@ h1 em{
   text-align: center;
   font-size: 0.85rem;
   font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--muted);
 }
 .book-caption b{ color: var(--text); font-weight: 600; }
@@ -452,8 +427,8 @@ section{ position: relative; padding: clamp(4rem, 9svh, 7rem) 0; }
   color: var(--text);
 }
 /* Opening mark hangs in the margin so the words stay on one edge */
-.pullquote::before{ content: "\201C"; position: absolute; transform: translateX(-100%); color: var(--accent); }
-.pullquote span{ display: block; margin-top: 1rem; font-family: var(--font-body); font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.pullquote::before{ content: "\201C"; position: absolute; transform: translateX(-100%); color: var(--accent-deep); }
+.pullquote span{ display: block; margin-top: 1rem; font-family: var(--font-body); font-size: 0.95rem; letter-spacing: 0; color: var(--muted); }
 
 /* What's inside — the nine chapters */
 .chapters{
@@ -466,15 +441,14 @@ section{ position: relative; padding: clamp(4rem, 9svh, 7rem) 0; }
 .chapter{
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  background: rgba(245, 242, 235, 0.02);
+  background: var(--surface);
   padding: clamp(1.4rem, 2.6vw, 1.75rem);
 }
 .chapter-num{
   font-family: var(--font-display);
   font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
-  color: var(--accent);
+  color: var(--accent-text);
   margin-bottom: 0.9rem;
 }
 .chapter h3{ font-size: 1.15rem; margin-bottom: 0.6rem; }
@@ -510,11 +484,20 @@ section{ position: relative; padding: clamp(4rem, 9svh, 7rem) 0; }
 .for-col.not li::before{ background: var(--muted); }
 
 /* Closing opt-in */
-.close{
-  background:
-    radial-gradient(ellipse 60% 70% at 50% 100%, rgba(232, 163, 61, 0.1) 0%, rgba(232, 163, 61, 0.082) 13%, rgba(232, 163, 61, 0.061) 25%, rgba(232, 163, 61, 0.04) 36%, rgba(232, 163, 61, 0.021) 47%, rgba(232, 163, 61, 0.007) 57%, rgba(232, 163, 61, 0.002) 64%, rgba(232, 163, 61, 0) 70%);
-  text-align: center;
+/* The page ends dark, like the homepage */
+.close, footer{
+  --bg: #212326;
+  --surface: #17181A;
+  --text: #F6F6F3;
+  --muted: #A8AAAC;
+  --line: rgba(246, 246, 243, 0.16);
+  --accent-deep: var(--accent);
+  --accent-text: var(--accent);
+  color-scheme: dark;
+  background: var(--ink);
+  color: var(--text);
 }
+.close{ text-align: center; }
 .close .section-title{ max-width: 26ch; margin-inline: auto; }
 .close .section-intro{ margin-inline: auto; margin-bottom: 2.5rem; }
 .close .optin-card{ margin-inline: auto; text-align: left; }
@@ -535,8 +518,6 @@ footer p{ font-size: 0.85rem; color: var(--muted); }
 </style>
 </head>
 <body>
-
-<div class="vignette" aria-hidden="true"></div>
 
 <header class="topbar">
   <div class="wrap">
