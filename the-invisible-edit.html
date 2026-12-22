@@ -178,6 +178,16 @@ h1, h2, h3{
      they are getting before they are asked for anything. */
   .hero-visual{ order: -1; }
 }
+/* Phones: smaller cover, and the form comes before the bullets so the signup
+   is not two screens down. */
+@media (max-width: 600px){
+  .topbar{ padding: 1rem 0; }
+  .hero{ padding-top: 1.25rem; }
+  .hero-grid{ gap: 1.5rem; }
+  .hero-copy{ display: flex; flex-direction: column; }
+  .hero-copy .label{ margin-bottom: 0.7rem; }
+  .fascinations{ order: 1; margin: 2rem 0 0; }
+}
 
 h1{
   font-size: clamp(1.95rem, 3.8vw, 2.8rem);
@@ -358,6 +368,9 @@ h1 em{
 @media (max-width: 940px){
   .book{ width: min(100%, 14rem); }
   .hero-visual{ gap: 1rem; }
+}
+@media (max-width: 600px){
+  .book{ width: 7.5rem; }
 }
 .book-inner{
   position: relative;
