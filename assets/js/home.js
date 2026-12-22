@@ -5,9 +5,7 @@
      B. Video embeds
      C. Footer year and contact form
      D. Hero intro
-     E. Smooth scrolling (Lenis)
      F. Navigation (scrolled state, mobile menu, anchor links)
-     G. Custom cursor
      H. Scroll reveals (GSAP ScrollTrigger)
      J. Hero 3D waveform (Three.js)
    Everything is wrapped in guards so a missing library or a WebGL failure
@@ -25,7 +23,6 @@ var isMobile     = window.matchMedia("(max-width: 860px)").matches;
 var hasGSAP      = typeof window.gsap !== "undefined";
 var hasST        = hasGSAP && typeof window.ScrollTrigger !== "undefined";
 var hasThree     = typeof window.THREE !== "undefined";
-var hasLenis     = typeof window.Lenis !== "undefined";
 
 if (hasST) gsap.registerPlugin(ScrollTrigger);
 
@@ -116,19 +113,6 @@ if (hasGSAP && !reduceMotion){
 }
 
 /* --------------------------------------------------------------------------
-   E. SMOOTH SCROLLING (LENIS)
-   Lenis drives the scroll, GSAP's ticker drives Lenis, and ScrollTrigger
-   listens to Lenis so everything stays in sync.
-   -------------------------------------------------------------------------- */
-var lenis = null;
-if (hasLenis && hasGSAP && !reduceMotion){
-  lenis = new Lenis({ lerp: 0.1, wheelMultiplier: 1 });
-  lenis.on("scroll", function(){ if (hasST) ScrollTrigger.update(); });
-  gsap.ticker.add(function(time){ lenis.raf(time * 1000); });
-  gsap.ticker.lagSmoothing(0);
-}
-
-/* --------------------------------------------------------------------------
    F. NAVIGATION
    -------------------------------------------------------------------------- */
 var nav = document.getElementById("nav");
@@ -161,57 +145,22 @@ var menuOverlay = document.getElementById("menu-overlay");
 function closeMenu(){
   document.body.classList.remove("menu-open");
   if (menuBtn) menuBtn.setAttribute("aria-expanded", "false");
-  if (lenis) lenis.start();
 }
 if (menuBtn){
   menuBtn.addEventListener("click", function(){
     var open = document.body.classList.toggle("menu-open");
     menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
-    if (lenis) open ? lenis.stop() : lenis.start();
   });
   document.addEventListener("keydown", function(e){
     if (e.key === "Escape" && document.body.classList.contains("menu-open")){ closeMenu(); menuBtn.focus(); }
   });
 }
 
-// Smooth scroll for every in-page anchor (menu links close the menu first)
+// Menu links jump straight to their section (the browser does this); the page
+// never scrolls by itself.
 document.querySelectorAll('a[href^="#"]').forEach(function(a){
-  a.addEventListener("click", function(e){
-    var target = document.querySelector(a.getAttribute("href"));
-    if (!target) return;
-    e.preventDefault();
-    closeMenu();
-    if (lenis){
-      lenis.scrollTo(target, { offset: -20, duration: 1.4 });
-    } else {
-      target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
-    }
-  });
+  a.addEventListener("click", closeMenu);
 });
-
-/* --------------------------------------------------------------------------
-   G. CUSTOM CURSOR
-   A small dot lerps toward the mouse and scales up over anything clickable.
-   Only runs on devices with a fine pointer, never with reduced motion.
-   -------------------------------------------------------------------------- */
-var cursorEl = document.querySelector(".cursor");
-if (cursorEl && finePointer && !reduceMotion){
-  var cx = -100, cy = -100, tx = -100, ty = -100, cScale = 1, tScale = 1;
-  window.addEventListener("pointermove", function(e){ tx = e.clientX; ty = e.clientY; }, { passive: true });
-  document.addEventListener("pointerover", function(e){
-    tScale = e.target.closest("a, button, .work-card, .door, .embed") ? 2.6 : 1;
-  });
-  (function cursorLoop(){
-    cx += (tx - cx) * 0.18;
-    cy += (ty - cy) * 0.18;
-    cScale += (tScale - cScale) * 0.15;
-    cursorEl.style.transform =
-      "translate(" + (cx - 6) + "px," + (cy - 6) + "px) scale(" + cScale.toFixed(3) + ")";
-    requestAnimationFrame(cursorLoop);
-  })();
-} else if (cursorEl){
-  cursorEl.style.display = "none";
-}
 
 /* --------------------------------------------------------------------------
    H. SCROLL REVEALS AND STAT COUNT UP
@@ -252,8 +201,7 @@ if (hasST && !reduceMotion){
 /* --------------------------------------------------------------------------
    J. HERO 3D WAVEFORM (THREE.JS)
    A wide ribbon of particles undulating like a soundwave in slow motion.
-   Particles near the cursor lift and ease back. On scroll the camera
-   pulls back and the ribbon sinks and fades. The render loop pauses
+   It ignores the mouse. On scroll the camera pulls back and the ribbon sinks and fades. The render loop pauses
    when the hero is off screen or the tab is hidden.
    -------------------------------------------------------------------------- */
 function initHeroScene(){
@@ -292,7 +240,6 @@ function initHeroScene(){
   var baseX = new Float32Array(COUNT);
   var baseZ = new Float32Array(COUNT);
   var env = new Float32Array(COUNT);      // amplitude envelope per particle
-  var push = new Float32Array(COUNT);     // cursor ripple offset
 
   var accent = new THREE.Color(ACCENT);
   var cream = new THREE.Color(CREAM);
@@ -355,22 +302,6 @@ function initHeroScene(){
   group.add(points);
   scene.add(group);
 
-  // --- Mouse ripple --------------------------------------------------------
-  var raycaster = new THREE.Raycaster();
-  var ndc = new THREE.Vector2(-10, -10);
-  var plane = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
-  var hit = new THREE.Vector3();
-  var hasPointer = false;
-  var parallax = { x: 0, y: 0 };
-
-  window.addEventListener("pointermove", function(e){
-    ndc.x = (e.clientX / window.innerWidth) * 2 - 1;
-    ndc.y = -(e.clientY / window.innerHeight) * 2 + 1;
-    parallax.x = ndc.x;
-    parallax.y = ndc.y;
-    hasPointer = true;
-  }, { passive: true });
-
   // --- Scroll: pull back, sink, fade (driven by ScrollTrigger) -------------
   var scrollP = { p: 0 };
   if (hasST){
@@ -404,7 +335,6 @@ function initHeroScene(){
   var running = false;
   var rafId = null;
   var heroVisible = true;
-  var RIPPLE_R2 = 7.5;    // squared radius of the cursor ripple
 
   // Slow devices: drop to 1x resolution, then freeze on a still frame rather
   // than let the wave stutter below 24 fps.
@@ -427,45 +357,24 @@ function initHeroScene(){
     var time = now * 0.001;
     var p = scrollP.p;
 
-    // Cursor position projected onto the ribbon plane
-    var px = 999, pz = 999;
-    if (hasPointer && p < 0.85){
-      raycaster.setFromCamera(ndc, camera);
-      if (raycaster.ray.intersectPlane(plane, hit)){
-        px = hit.x - group.position.x;
-        pz = hit.z;
-      }
-    }
-
-    // Animate every particle: layered sine waves plus the cursor ripple
+    // Animate every particle: layered sine waves
     var arr = posAttr.array;
-    var n, bx, bz, wave, dx, dz, d2, target;
+    var n, bx, bz;
     for (n = 0; n < COUNT; n++){
       bx = baseX[n];
       bz = baseZ[n];
-      wave = env[n] * (
+      arr[n * 3 + 1] = env[n] * (
         Math.sin(bx * 0.5 + time * 1.05) * 0.8 +
         Math.sin(bx * 1.3 - time * 0.65 + bz * 0.9) * 0.42 +
         Math.sin(bx * 3.1 + time * 1.9 + bz * 2.0) * 0.14
       );
-      target = 0;
-      dx = px - bx;
-      dz = pz - bz;
-      d2 = dx * dx + dz * dz;
-      if (d2 < RIPPLE_R2){
-        target = (1 - d2 / RIPPLE_R2);
-        target = target * target * 1.6;
-      }
-      // Rise quickly toward the cursor, ease back down slowly
-      push[n] += (target - push[n]) * (target > push[n] ? 0.16 : 0.045);
-      arr[n * 3 + 1] = wave + push[n];
     }
     posAttr.needsUpdate = true;
 
-    // Gentle idle drift plus mouse parallax; scroll pulls the camera back
+    // Gentle idle drift; scroll pulls the camera back
     // and sinks the ribbon
-    camera.position.x = CAM_BASE.x + Math.sin(time * 0.12) * 0.55 + parallax.x * 0.5;
-    camera.position.y = CAM_BASE.y + Math.sin(time * 0.09) * 0.22 + parallax.y * 0.3 + p * 1.6;
+    camera.position.x = CAM_BASE.x + Math.sin(time * 0.12) * 0.55;
+    camera.position.y = CAM_BASE.y + Math.sin(time * 0.09) * 0.22 + p * 1.6;
     camera.position.z = CAM_BASE.z + p * 6.5;
     group.position.y = -p * 4.2;
     group.rotation.z = Math.sin(time * 0.05) * 0.02;

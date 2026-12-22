@@ -26,10 +26,6 @@
 <link rel="preload" href="assets/fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 
-<!-- Adds a "js" class immediately so JS-only elements (the cursor)
-     never appear when JavaScript is disabled -->
-<script>document.documentElement.classList.add('js');</script>
-
 <style>
 /* Fonts are served from this site, so no outside company is involved */
 @font-face{ font-family: "Space Grotesk"; src: url("assets/fonts/space-grotesk-latin.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
@@ -61,9 +57,8 @@ html{
   color-scheme: dark;
   scroll-padding-top: var(--nav-h);
 }
-@media (prefers-reduced-motion: no-preference){
-  html{ scroll-behavior: smooth; }
-}
+/* Page stays put behind the open phone menu */
+body.menu-open{ overflow: hidden; }
 
 body{
   background: var(--bg);
@@ -179,28 +174,6 @@ section{ position: relative; padding: clamp(5rem, 11svh, 9rem) 0; }
   pointer-events: none;
   z-index: 200;
   background: radial-gradient(ellipse 90% 80% at 50% 45%, transparent 55%, rgba(var(--shadow), 0.5) 100%);
-}
-
-/* ============================================================================
-   4. CUSTOM CURSOR (desktop with a fine pointer only)
-   ============================================================================ */
-.cursor{ display: none; }
-@media (hover: hover) and (pointer: fine){
-  .js .cursor{
-    display: block;
-    position: fixed;
-    top: 0; left: 0;
-    width: 12px; height: 12px;
-    border-radius: 50%;
-    background: var(--text);
-    pointer-events: none;
-    z-index: 9999;
-    mix-blend-mode: difference;
-    transform: translate(-100px, -100px);
-  }
-}
-@media (prefers-reduced-motion: reduce){
-  .cursor{ display: none !important; }
 }
 
 /* ============================================================================
@@ -794,11 +767,6 @@ img.about-photo{ width: 100%; height: auto; padding: 0; }
 <div class="vignette" aria-hidden="true"></div>
 
 <!-- ==========================================================================
-     CUSTOM CURSOR (desktop only, driven by JS)
-     ========================================================================== -->
-<div class="cursor" aria-hidden="true"></div>
-
-<!-- ==========================================================================
      NAVIGATION
      ========================================================================== -->
 <header class="nav" id="nav">
@@ -1092,15 +1060,13 @@ img.about-photo{ width: 100%; height: auto; padding: 0; }
 </div>
 
 <!-- ==========================================================================
-     LIBRARIES FROM CDN
-     Three.js (3D scenes), GSAP + ScrollTrigger (scroll animation),
-     Lenis (smooth scrolling). All optional: the page still reads fine
-     if any of them fail to load.
+     LIBRARIES (served from this site)
+     Three.js (hero wave), GSAP + ScrollTrigger (fade-ins). All optional:
+     the page still reads fine if any of them fail to load.
      ========================================================================== -->
 <script src="assets/vendor/three-0.160.0.min.js"></script>
 <script src="assets/vendor/gsap-3.12.5.min.js"></script>
 <script src="assets/vendor/scrolltrigger-3.12.5.min.js"></script>
-<script src="assets/vendor/lenis-1.1.14.min.js"></script>
 
 <script src="assets/js/home.js"></script>
 </body>
